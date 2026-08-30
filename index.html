@@ -59,12 +59,8 @@ p{margin:0}
 
 .envelope{max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* ---------- cabecalho ---------- */
-.topo{
-  background:var(--branco);
-  border-bottom:2px solid var(--azul);
-  padding:14px 0;
-}
+/* ---------- cabecalho: sem tarja branca e sem linha, continuo com a pagina ---------- */
+.topo{padding:22px 0 6px}
 .marca{margin:0;line-height:0}
 .marca img{width:212px;height:auto;display:block}
 .marca span{font-family:var(--fonte-titulo);font-size:1.32rem;font-weight:700;
@@ -132,37 +128,66 @@ p{margin:0}
 
 /* ---------- grade de produtos ---------- */
 .grupo{padding-top:26px}
+.grupo{padding-top:44px}
 .grupo-titulo{
-  font-family:var(--fonte-texto);font-size:.76rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.13em;color:var(--azul-forte);
-  padding-bottom:8px;border-bottom:1.5px solid var(--azul);margin-bottom:14px;
+  font-family:var(--fonte-script);font-size:2.3rem;font-weight:400;
+  color:var(--marrom-forte);text-align:center;line-height:1;
+  margin:0 0 30px;padding:0;
+  /* as categorias estao em CAIXA ALTA no cadastro da loja, e script em
+     maiuscula nao se le. Baixo so na exibicao, sem mexer no dado. */
+  text-transform:lowercase;
 }
-.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.produto{
-  background:var(--branco);border:1px solid var(--linha);border-radius:10px;
-  overflow:hidden;display:flex;flex-direction:column;
-}
-.produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa)}
-.produto-corpo{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1;gap:5px}
-.produto-nome{font-family:var(--fonte-titulo);font-size:.98rem;font-weight:600;color:var(--marrom-forte);line-height:1.2}
-.produto-desc{font-size:.82rem;line-height:1.35;color:var(--marrom);
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.produto-preco{font-family:var(--fonte-titulo);font-size:1.06rem;font-weight:700;color:var(--azul-forte);margin-top:auto;padding-top:4px}
-.produto .botao{width:100%;padding:9px 10px;font-size:.88rem}
-.produto .botao.posto{background:var(--branco);color:var(--azul-forte);border-color:var(--azul-forte)}
+.grupo-titulo::first-letter{text-transform:uppercase}
+@media(max-width:520px){.grupo-titulo{font-size:1.95rem;margin-bottom:24px}}
+/* a grade: sem caixa, sem borda. o que separa um doce do outro e o ar.
+   coluna par desce um pouco pra grade nao ficar em regua. */
+.grade{display:grid;gap:34px 20px;grid-template-columns:repeat(2,1fr);align-items:start}
+@media(min-width:680px){.grade{grid-template-columns:repeat(3,1fr);gap:44px 28px}}
+@media(min-width:940px){.grade{grid-template-columns:repeat(4,1fr)}}
+.grade > .produto:nth-child(even){margin-top:34px}
 
-/* ---------- barra fixa da lista ---------- */
+.produto{text-align:center;position:relative}
+.produto-foto{position:relative;margin-bottom:15px}
+/* domo: cupula de vitrine. so arredonda, nao corta nada da foto. */
+.produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa);
+  border-radius:50% 50% 26px 26px / 42% 42% 26px 26px}
+.produto-nome{font-family:var(--fonte-titulo);font-size:1.02rem;font-weight:500;
+  color:var(--marrom-forte);line-height:1.25;margin:0 0 5px;hyphens:none}
+.produto-desc{font-size:.79rem;line-height:1.45;color:var(--marrom);opacity:.86;margin:0 0 7px}
+.produto-preco{font-family:var(--fonte-titulo);font-size:1rem;font-weight:500;color:var(--azul-forte)}
+
+/* o botao vira gesto: um circulo encostado na borda da foto */
+.mais{
+  position:absolute;right:4px;bottom:-15px;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--azul-forte);color:#fff;cursor:pointer;padding:0;
+  font-family:var(--fonte-texto);font-size:1.4rem;line-height:1;
+  display:grid;place-items:center;
+  transition:background-color .15s ease;
+}
+.mais:hover{background:var(--azul-fundo)}
+.produto.posto .mais{background:var(--rosa);color:var(--marrom-forte);
+  font-size:.94rem;font-weight:700}
+.produto.posto .mais:hover{background:var(--rosa)}
+@media(max-width:420px){.mais{width:40px;height:40px;bottom:-13px}}
+
+/* ---------- a lista: pilula flutuante, nao tarja de largura total ---------- */
 .barra{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;
-  background:var(--marrom-forte);color:#fff;
-  padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;gap:12px;
+  position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  background:var(--marrom-forte);color:#fff;border-radius:999px;
+  padding:9px 10px 9px 16px;display:flex;align-items:center;gap:12px;
+  max-width:calc(100vw - 28px);
 }
 .barra[hidden]{display:none}
-.barra-resumo{flex:1;min-width:0;font-size:.88rem;line-height:1.3}
-.barra-resumo strong{display:block;font-size:1.02rem;font-family:var(--fonte-titulo)}
-.barra .botao{background:var(--azul-forte);color:#fff;border-color:var(--azul-forte);flex:0 0 auto}
-.barra .botao:hover{background:var(--azul);border-color:var(--azul);color:var(--marrom-forte)}
+.barra .conta{
+  background:var(--rosa);color:var(--marrom-forte);font-weight:700;font-size:.8rem;
+  border-radius:999px;min-width:26px;height:26px;padding:0 8px;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.barra-resumo{font-family:var(--fonte-titulo);font-size:1.04rem;font-weight:600;white-space:nowrap}
+.barra .botao{background:var(--azul);color:var(--marrom-forte);border-color:var(--azul);
+  border-radius:999px;padding:9px 17px;font-size:.87rem;flex:0 0 auto}
+.barra .botao:hover{background:var(--creme-faixa);border-color:var(--creme-faixa)}
 
 /* ---------- painel da lista ---------- */
 .fundo-escuro{position:fixed;inset:0;background:rgba(46,32,20,.55);z-index:50}
@@ -202,7 +227,7 @@ p{margin:0}
 
 /* ---------- rodape ---------- */
 .rodape{background:var(--creme-faixa);border-top:2px solid var(--azul);margin-top:38px;
-  padding:28px 0 34px;padding-bottom:calc(34px + 92px)} /* 92px de respiro pra barra fixa */
+  padding:28px 0 34px;padding-bottom:calc(34px + 86px)} /* respiro pra pilula flutuante */
 .rodape-grade{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:680px){.rodape-grade{grid-template-columns:1fr 1fr}}
 .rodape h2{font-family:var(--fonte-texto);font-size:.76rem;font-weight:700;
@@ -286,10 +311,8 @@ p{margin:0}
 </footer>
 
 <div class="barra" id="barra" hidden>
-  <div class="barra-resumo">
-    <strong id="barra-total">R$ 0,00</strong>
-    <span id="barra-qtd">nenhum item</span>
-  </div>
+  <span class="conta" id="barra-qtd" aria-hidden="true">0</span>
+  <span class="barra-resumo" id="barra-total">R$ 0,00</span>
   <button class="botao" id="abrir-lista" type="button">Ver a lista</button>
 </div>
 
@@ -340,24 +363,24 @@ const PRODUTOS = [
   { categoria: "DOCINHOS", nome: "12 docinhos 6 beijinhos e 6 brigadeiros", preco: 39.00, descricao: "6 brigadeiros tradicionais e 6 beijinhos.", foto: "fotos/12-docinhos-6-beijinhos-e-6-brigadeiros.webp" },
 
   // FATIAS DE BOLO
-  { categoria: "FATIAS DE BOLO", nome: "Fatia Matilda", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro cremoso ao leite, acompanhada de uma deliciosa calda de chocolate!", foto: "fotos/fatia-matilda.webp" },
-  { categoria: "FATIAS DE BOLO", nome: "Fatia ferrero rocher", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro e xerém de amendoim, coberta com calda de chocolate. Uma combinação irresistível para os amantes de doces!", foto: "fotos/fatia-ferrero-rocher.webp" },
-  { categoria: "FATIAS DE BOLO", nome: "Fatia ninho com nutella", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro de ninho com nutella. Calda de ninho!", foto: "fotos/fatia-ninho-com-nutella.webp" },
-  { categoria: "FATIAS DE BOLO", nome: "Fatia ninho suspiro e morango", preco: 24.00, descricao: "Massa branca, recheio de ninho, chantilly, suspiro e morangos. Calda de ninho!", foto: "fotos/fatia-ninho-suspiro-e-morango.webp" },
-  { categoria: "FATIAS DE BOLO", nome: "Fatia laka óreo", preco: 24.00, descricao: "Massa branca recheada com brigadeiro branco, pedaços de chocolate branco e biscoito Oreo. Coberto com calda de Ninho.", foto: "fotos/fatia-laka-oreo.webp" },
-  { categoria: "FATIAS DE BOLO", nome: "Fatia delícia de abacaxi", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro branco com pedaços de abacaxi. Calda de ninho!", foto: "fotos/fatia-delicia-de-abacaxi.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Matilda", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro cremoso ao leite, acompanhada de uma deliciosa calda de chocolate!", foto: "fotos/fatia-matilda.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Ferrero rocher", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro e xerém de amendoim, coberta com calda de chocolate. Uma combinação irresistível para os amantes de doces!", foto: "fotos/fatia-ferrero-rocher.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Ninho com nutella", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro de ninho com nutella. Calda de ninho!", foto: "fotos/fatia-ninho-com-nutella.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Ninho, suspiro e morango", preco: 24.00, descricao: "Massa branca, recheio de ninho, chantilly, suspiro e morangos. Calda de ninho!", foto: "fotos/fatia-ninho-suspiro-e-morango.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Laka óreo", preco: 24.00, descricao: "Massa branca recheada com brigadeiro branco, pedaços de chocolate branco e biscoito Oreo. Coberto com calda de Ninho.", foto: "fotos/fatia-laka-oreo.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Delícia de abacaxi", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro branco com pedaços de abacaxi. Calda de ninho!", foto: "fotos/fatia-delicia-de-abacaxi.webp" },
 
   // BOLO NO POTE 220 ML
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Brigadeiro ao leite", preco: 18.00, descricao: "Bolo de chocolate com brigadeiro ao leite cremoso. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-brigadeiro-ao-leite.webp" },
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Ninho e brigadeiro", preco: 18.00, descricao: "Bolo de chocolate, com brigadeiro ao leite e branquinho. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-ninho-e-brigadeiro.webp" },
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote delícia de abacaxi", preco: 18.00, descricao: "Massa branca, com recheio cremoso de brigadeiro branquinho, com pedaços de abacaxi fresco.", foto: "fotos/bolo-no-pote-delicia-de-abacaxi.webp" },
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Cenoura com brigadeiro", preco: 18.00, descricao: "Bolo de cenoura com brigadeiro, bem cremosinho e delicioso.", foto: "fotos/bolo-no-pote-cenoura-com-brigadeiro.webp" },
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Prestígio", preco: 18.00, descricao: "Massa de chocolate, recheio beijinho de coco e brigadeiro cremoso ao leite.", foto: "fotos/bolo-no-pote-prestigio.webp" },
-  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote brigaleite", preco: 18.00, descricao: "Massa de chocolate, recheio de brigadeiro ao leite e doce de leite artesanal.", foto: "fotos/bolo-no-pote-brigaleite.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Brigadeiro ao leite", preco: 18.00, descricao: "Bolo de chocolate com brigadeiro ao leite cremoso. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-brigadeiro-ao-leite.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Ninho e brigadeiro", preco: 18.00, descricao: "Bolo de chocolate, com brigadeiro ao leite e branquinho. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-ninho-e-brigadeiro.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Delícia de abacaxi", preco: 18.00, descricao: "Massa branca, com recheio cremoso de brigadeiro branquinho, com pedaços de abacaxi fresco.", foto: "fotos/bolo-no-pote-delicia-de-abacaxi.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Cenoura com brigadeiro", preco: 18.00, descricao: "Bolo de cenoura com brigadeiro, bem cremosinho e delicioso.", foto: "fotos/bolo-no-pote-cenoura-com-brigadeiro.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Prestígio", preco: 18.00, descricao: "Massa de chocolate, recheio beijinho de coco e brigadeiro cremoso ao leite.", foto: "fotos/bolo-no-pote-prestigio.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Brigaleite", preco: 18.00, descricao: "Massa de chocolate, recheio de brigadeiro ao leite e doce de leite artesanal.", foto: "fotos/bolo-no-pote-brigaleite.webp" },
 
   // BOLOS GELADO PEDAÇO
-  { categoria: "BOLOS GELADO PEDAÇO", nome: "Bolo gelado Prestígio", preco: 14.00, descricao: "Massa de chocolate, recheio de coco cremoso, coberto de brigadeiro ao leite.", foto: "fotos/bolo-gelado-prestigio.webp" },
-  { categoria: "BOLOS GELADO PEDAÇO", nome: "Bolo gelado briganinho", preco: 14.00, descricao: "Massa branca com um delicioso recheio de brigadeiro ao leite e brigadeiro branco de ninho. Uma combinação irresistível para quem ama doces.", foto: "fotos/bolo-gelado-briganinho.webp" },
+  { categoria: "BOLOS GELADO PEDAÇO", nome: "Prestígio", preco: 14.00, descricao: "Massa de chocolate, recheio de coco cremoso, coberto de brigadeiro ao leite.", foto: "fotos/bolo-gelado-prestigio.webp" },
+  { categoria: "BOLOS GELADO PEDAÇO", nome: "Briganinho", preco: 14.00, descricao: "Massa branca com um delicioso recheio de brigadeiro ao leite e brigadeiro branco de ninho. Uma combinação irresistível para quem ama doces.", foto: "fotos/bolo-gelado-briganinho.webp" },
 
   // BOLO VULCÃO
   { categoria: "BOLO VULCÃO", nome: "Bolo vulcão de churros", preco: 58.00, descricao: "Massa branca, com um toque de canela, coberta com brigadeiro de doce de leite artesanal. Este bolo pequeno, serve em média 6 pessoas.", foto: "fotos/bolo-vulcao-de-churros.webp" },
@@ -365,16 +388,16 @@ const PRODUTOS = [
   // DELÍCIAS
   { categoria: "DELÍCIAS", nome: "Bala de brigadeiro", preco: 14.00, descricao: "Deliciosa bala de brigadeiro ao leite, cacau 50%. 100gramas", foto: "fotos/bala-de-brigadeiro.webp" },
   { categoria: "DELÍCIAS", nome: "Pão de mel doce de leite", preco: 14.00, descricao: "Recheado com delicioso e cremoso doce de leite artesanal.", foto: "fotos/pao-de-mel-doce-de-leite.webp" },
-  { categoria: "DELÍCIAS", nome: "Combo 3 unidades Surpresa de uva", preco: 20.00, descricao: "Uva,brigadeiro branquinho,banhada no chocolate.", foto: "fotos/combo-3-unidades-surpresa-de-uva.webp" },
-  { categoria: "DELÍCIAS", nome: "Dose doçura Ninho com nutella", preco: 26.00, descricao: "Brigadeiro de colher: sabor ninho intercalado com nutella, 220 ml.", foto: "fotos/dose-docura-ninho-com-nutella.webp" },
+  { categoria: "DELÍCIAS", nome: "3 Surpresas de uva", preco: 20.00, descricao: "Uva,brigadeiro branquinho,banhada no chocolate.", foto: "fotos/combo-3-unidades-surpresa-de-uva.webp" },
+  { categoria: "DELÍCIAS", nome: "Dose de doçura Ninho com nutella", preco: 26.00, descricao: "Brigadeiro de colher: sabor ninho intercalado com nutella, 220 ml.", foto: "fotos/dose-docura-ninho-com-nutella.webp" },
   { categoria: "DELÍCIAS", nome: "Dose de doçura Brigadeiro ao leite", preco: 26.00, descricao: "Brigadeiro ao leite cremoso de colher, 220 ml.", foto: "fotos/dose-de-docura-brigadeiro-ao-leite.webp" },
   { categoria: "DELÍCIAS", nome: "Dose de doçura Brigadeiro e Ninho", preco: 26.00, descricao: "Brigadeiro de colher:Brigadeiro ao leite cremoso,e brigadeiro ninho, 220 ml.", foto: "fotos/dose-de-docura-brigadeiro-e-ninho.webp" },
   { categoria: "DELÍCIAS", nome: "Canjica cremosa", preco: 18.00, descricao: "Canjica, 250ml.", foto: "fotos/canjica-cremosa.webp" },
   { categoria: "DELÍCIAS", nome: "Pudim de leite condensado", preco: 16.00, descricao: "Pudim individual de leite condensado, com deliciosa calda de caramelo. 250ml", foto: "fotos/pudim-de-leite-condensado.webp" },
   { categoria: "DELÍCIAS", nome: "Bombom de uva", preco: 20.00, descricao: "Brigadeiro ao leite, uvas, creme branquinho.", foto: "fotos/bombom-de-uva.webp" },
-  { categoria: "DELÍCIAS", nome: "Banoffe ( torta de banana)", preco: 22.00, descricao: "Farofa de biscoito, creme belga, banana caramelizada, doce de leite e chantilly.", foto: "fotos/banoffe-torta-de-banana.webp" },
+  { categoria: "DELÍCIAS", nome: "Banoffe (torta de banana)", preco: 22.00, descricao: "Farofa de biscoito, creme belga, banana caramelizada, doce de leite e chantilly.", foto: "fotos/banoffe-torta-de-banana.webp" },
   { categoria: "DELÍCIAS", nome: "Brownie ninho e nutella", preco: 15.00, descricao: "Brownie tradicional, coberto com ninho e nutella.", foto: "fotos/brownie-ninho-e-nutella.webp" },
-  { categoria: "DELÍCIAS", nome: "Brownie c/ ninho nutella e kinder", preco: 16.00, descricao: "Pedaço de brownie tradicional, coberto com ninho, nutella e pedaço de kinder.", foto: "fotos/brownie-c-ninho-nutella-e-kinder.webp" },
+  { categoria: "DELÍCIAS", nome: "Brownie com ninho, nutella e kinder", preco: 16.00, descricao: "Pedaço de brownie tradicional, coberto com ninho, nutella e pedaço de kinder.", foto: "fotos/brownie-c-ninho-nutella-e-kinder.webp" },
   { categoria: "DELÍCIAS", nome: "Brownie no copo uva", preco: 22.00, descricao: "Brigadeiro branco cremoso, uvas, brownie 50% cacau, brigadeiro ao leite e chantilly.", foto: "fotos/brownie-no-copo-uva.webp" },
   { categoria: "DELÍCIAS", nome: "Brownie bites", preco: 19.99, descricao: "Pedaços de brownie tradicional e 1 mini copo de brigadeiro.", foto: "fotos/brownie-bites.webp" },
   { categoria: "DELÍCIAS", nome: "Mousse de maracujá trufado com brigadeiro", preco: 12.00, descricao: "Mousse de maracujá da fruta e brigadeiro ao leite. 120ml.", foto: "fotos/mousse-de-maracuja-trufado-com-brigadeiro.webp" },
@@ -388,17 +411,17 @@ const PRODUTOS = [
 
   // AÇAÍ
   { categoria: "AÇAÍ", nome: "Açaí 400 ml", preco: 16.00, descricao: "Escolha até 4 acompanhamentos. Acompanha colher!", foto: "fotos/acai-400-ml.png" },
-  { categoria: "AÇAÍ", nome: "Açaí trufado com nutella 400ml", preco: 23.00, descricao: "Escolha até 4 acompanhamentos. Acompanha colher!", foto: "fotos/acai-trufado-com-nutella-400ml.png" },
+  { categoria: "AÇAÍ", nome: "Açaí trufado com nutella 400 ml", preco: 23.00, descricao: "Escolha até 4 acompanhamentos. Acompanha colher!", foto: "fotos/acai-trufado-com-nutella-400ml.png" },
 
   // BALA DE COCO ARTESANAL 120G
-  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Bala de coco beijinho", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-beijinho.webp" },
-  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Bala de coco tradicional 120g", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-tradicional-120g.webp" },
+  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Beijinho", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-beijinho.webp" },
+  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Tradicional", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-tradicional-120g.webp" },
 
   // PRESENTEAR
   { categoria: "PRESENTEAR", nome: "Brigadeiro-individual-mimo", preco: 6.00, descricao: "Blister contendo 1 brigadeiro tradicional ao leite", foto: "fotos/brigadeiro-individual-mimo.webp" },
-  { categoria: "PRESENTEAR", nome: "Caixa presenteável 6 brigadeiros", preco: 29.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-6-brigadeiros.webp" },
-  { categoria: "PRESENTEAR", nome: "Caixa presenteável 12 brigadeiros", preco: 48.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-12-brigadeiros.webp" },
-  { categoria: "PRESENTEAR", nome: "Bala de brigadeiro presenteável", preco: 15.00, descricao: "Bala de brigadeiro ao leite com 50% de cacau, irresistível e saborosa. Embalagem de 100g.", foto: "fotos/bala-de-brigadeiro-presenteavel.webp" },
+  { categoria: "PRESENTEAR", nome: "Caixa com 6 brigadeiros", preco: 29.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-6-brigadeiros.webp" },
+  { categoria: "PRESENTEAR", nome: "Caixa com 12 brigadeiros", preco: 48.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-12-brigadeiros.webp" },
+  { categoria: "PRESENTEAR", nome: "Bala de brigadeiro", preco: 15.00, descricao: "Bala de brigadeiro ao leite com 50% de cacau, irresistível e saborosa. Embalagem de 100g.", foto: "fotos/bala-de-brigadeiro-presenteavel.webp" },
   { categoria: "PRESENTEAR", nome: "Baleiro de vidro 350g bala de brigadeiro", preco: 49.90, descricao: "Baleiro de vidro com 350g de balas de brigadeiro com 50% de cacau. Inclui sacola para facilitar o transporte e presentear!", foto: "fotos/baleiro-de-vidro-350g-bala-de-brigadeiro.webp" },
   /* ==============================================================
      ESPAÇO PARA OS PRODUTOS DE FESTA
@@ -426,7 +449,13 @@ const CARDAPIOWEB = "https://app.cardapioweb.com/loucas_por_brigadeiro";
 
 const emReais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 
-// a lista do cliente: nome do produto -> quantidade. Vive só na memória.
+// as categorias estão em CAIXA ALTA no cadastro da loja
+const emCaixaNormal = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+
+// A lista do cliente: posição do produto no array -> quantidade.
+// Vive só na memória. Uso a posição e não o nome porque existe nome repetido
+// em categorias diferentes (Prestígio, Delícia de abacaxi, Bala de brigadeiro)
+// e pelo nome os dois viravam o mesmo item.
 const lista = new Map();
 
 const elFiltros = document.getElementById("filtros");
@@ -479,69 +508,73 @@ function montarVitrine() {
 
     const grade = document.createElement("div");
     grade.className = "grade";
-    for (const p of itens) grade.appendChild(montarCartao(p));
+    for (const p of itens) grade.appendChild(montarCartao(p, PRODUTOS.indexOf(p)));
     secao.appendChild(grade);
     elVitrine.appendChild(secao);
   }
 }
 
-function montarCartao(p) {
+function montarCartao(p, i) {
   const cartao = document.createElement("article");
   cartao.className = "produto";
+
+  // a foto e o botao redondo vivem juntos, pro botao encostar na borda do domo
+  const moldura = document.createElement("div");
+  moldura.className = "produto-foto";
 
   const img = document.createElement("img");
   img.src = p.foto;
   img.loading = "lazy";
   img.alt = p.nome + " — " + p.categoria.toLowerCase();
   img.addEventListener("error", () => img.remove());
-  cartao.appendChild(img);
+  moldura.appendChild(img);
 
-  const corpo = document.createElement("div");
-  corpo.className = "produto-corpo";
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "mais";
+  const pintarBotao = () => {
+    const qtd = lista.get(i) || 0;
+    cartao.classList.toggle("posto", qtd > 0);
+    botao.textContent = qtd > 0 ? String(qtd) : "+";
+    // o simbolo sozinho nao diz nada pra quem usa leitor de tela
+    botao.setAttribute("aria-label", qtd > 0
+      ? p.nome + ": " + qtd + " na lista. Adicionar mais um."
+      : "Adicionar " + p.nome + " à lista");
+  };
+  botao.addEventListener("click", () => {
+    lista.set(i, (lista.get(i) || 0) + 1);
+    atualizar();
+  });
+  botao.dataset.produto = String(i);
+  botao._pintar = pintarBotao;
+  pintarBotao();
+  moldura.appendChild(botao);
+  cartao.appendChild(moldura);
 
   const nome = document.createElement("h3");
   nome.className = "produto-nome";
   nome.textContent = p.nome;
-  corpo.appendChild(nome);
+  cartao.appendChild(nome);
 
   if (p.descricao) {
     const d = document.createElement("p");
     d.className = "produto-desc";
     d.textContent = p.descricao;
-    corpo.appendChild(d);
+    cartao.appendChild(d);
   }
 
-  const preco = document.createElement("div");
+  const preco = document.createElement("p");
   preco.className = "produto-preco";
   preco.textContent = emReais(p.preco);
-  corpo.appendChild(preco);
+  cartao.appendChild(preco);
 
-  const botao = document.createElement("button");
-  botao.type = "button";
-  botao.className = "botao botao-azul";
-  const pintarBotao = () => {
-    const posto = lista.has(p.nome);
-    botao.classList.toggle("posto", posto);
-    botao.classList.toggle("botao-azul", !posto);
-    botao.textContent = posto ? "Na lista (" + lista.get(p.nome) + ")" : "Adicionar";
-  };
-  botao.addEventListener("click", () => {
-    lista.set(p.nome, (lista.get(p.nome) || 0) + 1);
-    atualizar();
-  });
-  botao.dataset.produto = p.nome;
-  botao._pintar = pintarBotao;
-  pintarBotao();
-  corpo.appendChild(botao);
-
-  cartao.appendChild(corpo);
   return cartao;
 }
 
 function totais() {
   let itens = 0, valor = 0;
-  for (const [nome, qtd] of lista) {
-    const p = PRODUTOS.find((x) => x.nome === nome);
+  for (const [i, qtd] of lista) {
+    const p = PRODUTOS[i];
     if (!p) continue;
     itens += qtd;
     valor += p.preco * qtd;
@@ -555,8 +588,9 @@ function atualizar() {
   const { itens, valor } = totais();
   elBarra.hidden = itens === 0;
   document.getElementById("barra-total").textContent = emReais(valor);
-  document.getElementById("barra-qtd").textContent =
-    itens === 1 ? "1 item na lista" : itens + " itens na lista";
+  document.getElementById("barra-qtd").textContent = String(itens);
+  document.getElementById("abrir-lista").setAttribute("aria-label",
+    itens === 1 ? "Ver a lista, 1 item" : "Ver a lista, " + itens + " itens");
 
   if (itens === 0) fecharPainel();
   montarItensDoPainel();
@@ -567,8 +601,8 @@ function atualizar() {
 function montarItensDoPainel() {
   const alvo = document.getElementById("painel-itens");
   alvo.innerHTML = "";
-  for (const [nome, qtd] of lista) {
-    const p = PRODUTOS.find((x) => x.nome === nome);
+  for (const [i, qtd] of lista) {
+    const p = PRODUTOS[i];
     if (!p) continue;
 
     const linha = document.createElement("div");
@@ -595,7 +629,7 @@ function montarItensDoPainel() {
     menos.setAttribute("aria-label", "Tirar um " + p.nome);
     menos.addEventListener("click", () => {
       const novo = qtd - 1;
-      if (novo <= 0) lista.delete(nome); else lista.set(nome, novo);
+      if (novo <= 0) lista.delete(i); else lista.set(i, novo);
       atualizar();
     });
     const numero = document.createElement("span");
@@ -605,7 +639,7 @@ function montarItensDoPainel() {
     mais.textContent = "+";
     mais.setAttribute("aria-label", "Mais um " + p.nome);
     mais.addEventListener("click", () => {
-      lista.set(nome, qtd + 1);
+      lista.set(i, qtd + 1);
       atualizar();
     });
     controle.appendChild(menos);
@@ -619,12 +653,14 @@ function montarItensDoPainel() {
 
 function linkDoWhatsApp() {
   const linhas = [];
-  for (const [nome, qtd] of lista) {
-    const p = PRODUTOS.find((x) => x.nome === nome);
+  for (const [i, qtd] of lista) {
+    const p = PRODUTOS[i];
     if (!p) continue;
     // a quantidade só aparece quando é mais de um
     const prefixo = qtd > 1 ? qtd + "x " : "";
-    linhas.push(prefixo + p.nome + " — " + emReais(p.preco * qtd));
+    // o nome na tela é curto porque a categoria está escrita acima dele.
+    // Na mensagem não tem categoria escrita, então recomponho aqui.
+    linhas.push(prefixo + p.nome + " (" + emCaixaNormal(p.categoria) + ") — " + emReais(p.preco * qtd));
   }
   const { valor } = totais();
   const texto =
