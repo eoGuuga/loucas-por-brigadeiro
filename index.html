@@ -80,8 +80,9 @@ p{margin:0}
 }
 
 /* ---------- os dois caminhos ---------- */
-.caminhos{display:grid;gap:12px;grid-template-columns:1fr;margin:22px -14px 8px;
-  position:relative;padding:26px 20px;border-radius:12px;overflow:hidden}
+.caminhos{display:grid;gap:12px;grid-template-columns:1fr;margin:20px -14px 4px;
+  position:relative;padding:20px 16px;border-radius:12px;overflow:hidden}
+@media(min-width:680px){.caminhos{padding:26px 20px;margin-top:22px}}
 /* textura do pattern oficial, so nesta faixa, que nao tem foto */
 .caminhos::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:url('logo/pattern-cupcake.webp') repeat;background-size:172px;opacity:.09}
@@ -107,22 +108,32 @@ p{margin:0}
 .caminho-agora .botao{margin-top:12px;background:var(--branco);color:var(--marrom-forte);border-color:var(--marrom-forte)}
 .caminho-agora .botao:hover{background:var(--creme)}
 
-/* ---------- filtro de categoria ---------- */
-.filtros{
-  position:sticky;top:0;z-index:30;
-  background:var(--creme);border-bottom:1px solid var(--linha);
-  padding:10px 0;margin-top:18px;
+/* ---------- contato direto: contorno e nao solido, pra nao confundir
+     com o botao de acao que envia a lista ---------- */
+.contato{display:flex;gap:10px;flex-wrap:wrap;padding-top:16px}
+.botao-contato{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  flex:1 1 0;min-height:44px;padding:11px 14px;white-space:nowrap;
+  font-family:var(--fonte-texto);font-size:.88rem;font-weight:700;text-decoration:none;
+  color:var(--marrom-forte);background:var(--branco);
+  border:1.5px solid var(--marrom);border-radius:999px;
+  transition:background-color .15s ease;
 }
-.filtros-rolagem{display:flex;gap:8px;overflow-x:auto;padding:2px 14px;
-  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.filtros-rolagem::-webkit-scrollbar{height:5px}
-.filtros-rolagem::-webkit-scrollbar-thumb{background:var(--linha);border-radius:3px}
+.botao-contato:hover{background:var(--creme-faixa)}
+.botao-contato svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto}
+@media(min-width:520px){.botao-contato{flex:0 0 auto;padding:11px 20px}}
+
+/* ---------- filtro de categoria ---------- */
+/* As 10 categorias quebram em linhas em vez de rolar de lado. A rolagem
+   horizontal sem indicacao nenhuma escondia sete delas no celular. */
+.filtros{padding:20px 0 2px}
+.filtros-rolagem{display:flex;flex-wrap:wrap;gap:7px}
 .filtro{
-  flex:0 0 auto;font-family:var(--fonte-texto);font-size:.74rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.07em;
-  padding:8px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;
+  font-family:var(--fonte-texto);font-size:.76rem;font-weight:600;
+  padding:8px 12px;border-radius:999px;cursor:pointer;
   background:var(--branco);color:var(--marrom);border:1.5px solid var(--linha);
 }
+@media(min-width:680px){.filtro{font-size:.82rem;padding:9px 15px}}
 .filtro:hover{border-color:var(--azul)}
 .filtro[aria-pressed="true"]{background:var(--azul-forte);color:#fff;border-color:var(--azul-forte)}
 
@@ -139,14 +150,19 @@ p{margin:0}
 }
 .grupo-titulo::first-letter{text-transform:uppercase}
 @media(max-width:520px){.grupo-titulo{font-size:1.95rem;margin-bottom:24px}}
-/* a grade: sem caixa, sem borda. o que separa um doce do outro e o ar.
-   coluna par desce um pouco pra grade nao ficar em regua. */
-.grade{display:grid;gap:34px 20px;grid-template-columns:repeat(2,1fr);align-items:start}
+/* a grade: sem caixa, sem borda. o que separa um doce do outro e o ar. */
+.grade{display:grid;gap:34px 20px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:680px){.grade{grid-template-columns:repeat(3,1fr);gap:44px 28px}}
 @media(min-width:940px){.grade{grid-template-columns:repeat(4,1fr)}}
-.grade > .produto:nth-child(even){margin-top:34px}
 
 .produto{text-align:center;position:relative}
+/* Cada produto ocupa 4 faixas da grade: foto, nome, descricao, preco.
+   Com subgrid as quatro se alinham entre todos os produtos da mesma linha,
+   entao descricao curta e descricao longa nao desalinham mais nada.
+   Navegador sem subgrid ignora esta regra e cai no comportamento antigo. */
+@supports (grid-template-rows: subgrid){
+  .produto{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+}
 .produto-foto{position:relative;margin-bottom:15px}
 /* domo: cupula de vitrine. so arredonda, nao corta nada da foto. */
 .produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa);
@@ -154,7 +170,14 @@ p{margin:0}
 .produto-nome{font-family:var(--fonte-titulo);font-size:1.02rem;font-weight:500;
   color:var(--marrom-forte);line-height:1.25;margin:0 0 5px;hyphens:none}
 .produto-desc{font-size:.79rem;line-height:1.45;color:var(--marrom);opacity:.86;margin:0 0 7px}
-.produto-preco{font-family:var(--fonte-titulo);font-size:1rem;font-weight:500;color:var(--azul-forte)}
+.produto-preco{font-family:var(--fonte-titulo);font-size:1rem;font-weight:500;
+  color:var(--azul-forte);align-self:start}
+/* no celular o corpo esta bom. no desktop a foto e maior e o texto ficava miudo */
+@media(min-width:680px){
+  .produto-nome{font-size:1.16rem;margin-bottom:6px}
+  .produto-desc{font-size:.9rem;line-height:1.5;margin-bottom:9px}
+  .produto-preco{font-size:1.16rem}
+}
 
 /* o botao vira gesto: um circulo encostado na borda da foto */
 .mais{
@@ -262,6 +285,17 @@ p{margin:0}
 
 <main class="envelope">
 
+  <div class="contato">
+    <a class="botao-contato" href="https://wa.me/5511951093485" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <a class="botao-contato" href="https://www.instagram.com/loucasporbrigadeiro17/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+      Instagram
+    </a>
+  </div>
+
   <section class="abertura">
     <p>Escolhe o que você quer, monta a lista e manda pra gente no WhatsApp.
        A gente acerta data, quantidade e o resto por lá.</p>
@@ -300,8 +334,18 @@ p{margin:0}
       </div>
       <div>
         <h2>Falar com a gente</h2>
-        <p><a href="https://instagram.com/loucasporbrigadeiro17" target="_blank" rel="noopener">@loucasporbrigadeiro17</a></p>
-        <p style="margin-top:14px">Pra receber hoje, sem encomendar antes:</p>
+        <div class="contato" style="padding-top:2px">
+          <a class="botao-contato" href="https://wa.me/5511951093485" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <a class="botao-contato" href="https://www.instagram.com/loucasporbrigadeiro17/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+            Ver o Instagram
+          </a>
+        </div>
+        <p style="margin-top:10px;font-size:.88rem">@loucasporbrigadeiro17</p>
+        <p style="margin-top:16px">Pra receber hoje, sem encomendar antes:</p>
         <a class="botao botao-azul" href="https://app.cardapioweb.com/loucas_por_brigadeiro"
            target="_blank" rel="noopener">Ir pro CardápioWeb</a>
       </div>
@@ -418,7 +462,7 @@ const PRODUTOS = [
   { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Tradicional", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-tradicional-120g.webp" },
 
   // PRESENTEAR
-  { categoria: "PRESENTEAR", nome: "Brigadeiro-individual-mimo", preco: 6.00, descricao: "Blister contendo 1 brigadeiro tradicional ao leite", foto: "fotos/brigadeiro-individual-mimo.webp" },
+  { categoria: "PRESENTEAR", nome: "Brigadeiro individual mimo", preco: 6.00, descricao: "Blister contendo 1 brigadeiro tradicional ao leite", foto: "fotos/brigadeiro-individual-mimo.webp" },
   { categoria: "PRESENTEAR", nome: "Caixa com 6 brigadeiros", preco: 29.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-6-brigadeiros.webp" },
   { categoria: "PRESENTEAR", nome: "Caixa com 12 brigadeiros", preco: 48.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-12-brigadeiros.webp" },
   { categoria: "PRESENTEAR", nome: "Bala de brigadeiro", preco: 15.00, descricao: "Bala de brigadeiro ao leite com 50% de cacau, irresistível e saborosa. Embalagem de 100g.", foto: "fotos/bala-de-brigadeiro-presenteavel.webp" },
@@ -479,7 +523,7 @@ function montarFiltros() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "filtro";
-    b.textContent = cat;
+    b.textContent = cat === "Tudo" ? cat : emCaixaNormal(cat);
     b.setAttribute("aria-pressed", String(cat === categoriaAtiva));
     b.addEventListener("click", () => {
       categoriaAtiva = cat;
@@ -556,12 +600,12 @@ function montarCartao(p, i) {
   nome.textContent = p.nome;
   cartao.appendChild(nome);
 
-  if (p.descricao) {
-    const d = document.createElement("p");
-    d.className = "produto-desc";
-    d.textContent = p.descricao;
-    cartao.appendChild(d);
-  }
+  // a descricao entra sempre, mesmo vazia: o subgrid precisa das quatro
+  // faixas em todos os produtos pra manter o alinhamento da linha
+  const d = document.createElement("p");
+  d.className = "produto-desc";
+  d.textContent = p.descricao || "";
+  cartao.appendChild(d);
 
   const preco = document.createElement("p");
   preco.className = "produto-preco";
