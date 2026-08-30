@@ -1,0 +1,12 @@
+# Material de origem, pesado, nao precisa pra rodar o site
+fotos-originais/
+Arquivoes pegos pelo gustavo/
+
+# Prints de conferencia, descartaveis
+prints/
+
+# Sobras
+links.txt
+Thumbs.db
+desktop.ini
+.DS_Store

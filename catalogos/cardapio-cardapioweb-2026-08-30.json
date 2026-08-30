@@ -1,0 +1,1781 @@
+{
+  "_meta": {
+    "origem": "https://app.cardapioweb.com/loucas_por_brigadeiro",
+    "endpoint_categorias": "https://integracao.cardapioweb.com/api/menu/company/categories?only_available_for=delivery&origin=catalogo",
+    "endpoint_perfil": "https://integracao.cardapioweb.com/api/menu/company/profile?company=loucas_por_brigadeiro&hostname=app.cardapioweb.com",
+    "extraido_em": "2026-08-30T19:59:49.860Z",
+    "observacao": "Catalogo publico de delivery do CardapioWeb. Nao contem produto de encomenda de festa (cento, kit, bolo inteiro, personalizado) - esse material vem da loja. provavel_fora_da_vitrine marca bebida e embalagem.",
+    "total_categorias": 13,
+    "total_produtos": 65
+  },
+  "categorias": [
+    {
+      "id": 528696,
+      "nome": "DOCINHOS",
+      "descricao": null,
+      "posicao": 0,
+      "status": "ACTIVE",
+      "qtd_produtos": 5
+    },
+    {
+      "id": 575001,
+      "nome": "SOBREMESA TAMANHO FAMÍLIA",
+      "descricao": null,
+      "posicao": 1,
+      "status": "ACTIVE",
+      "qtd_produtos": 0
+    },
+    {
+      "id": 528697,
+      "nome": "FATIAS DE BOLO",
+      "descricao": null,
+      "posicao": 2,
+      "status": "ACTIVE",
+      "qtd_produtos": 6
+    },
+    {
+      "id": 528698,
+      "nome": "BOLO NO POTE 220 ML",
+      "descricao": null,
+      "posicao": 3,
+      "status": "ACTIVE",
+      "qtd_produtos": 6
+    },
+    {
+      "id": 528699,
+      "nome": "BOLOS GELADO PEDAÇO",
+      "descricao": null,
+      "posicao": 4,
+      "status": "ACTIVE",
+      "qtd_produtos": 2
+    },
+    {
+      "id": 528700,
+      "nome": "BOLO VULCÃO",
+      "descricao": null,
+      "posicao": 5,
+      "status": "ACTIVE",
+      "qtd_produtos": 1
+    },
+    {
+      "id": 528701,
+      "nome": "DELÍCIAS",
+      "descricao": null,
+      "posicao": 6,
+      "status": "ACTIVE",
+      "qtd_produtos": 22
+    },
+    {
+      "id": 528695,
+      "nome": "AÇAÍ",
+      "descricao": null,
+      "posicao": 7,
+      "status": "ACTIVE",
+      "qtd_produtos": 2
+    },
+    {
+      "id": 529190,
+      "nome": "Cones trufados",
+      "descricao": null,
+      "posicao": 8,
+      "status": "ACTIVE",
+      "qtd_produtos": 0
+    },
+    {
+      "id": 528702,
+      "nome": "BALA DE COCO ARTESANAL 120G",
+      "descricao": null,
+      "posicao": 9,
+      "status": "ACTIVE",
+      "qtd_produtos": 2
+    },
+    {
+      "id": 528704,
+      "nome": "PRESENTEAR",
+      "descricao": null,
+      "posicao": 10,
+      "status": "ACTIVE",
+      "qtd_produtos": 11
+    },
+    {
+      "id": 528703,
+      "nome": "BEBIDAS",
+      "descricao": null,
+      "posicao": 11,
+      "status": "ACTIVE",
+      "qtd_produtos": 8
+    },
+    {
+      "id": 528694,
+      "nome": "ARRAIÁ DA LOUCAS POR BRIGADEIRO",
+      "descricao": null,
+      "posicao": 12,
+      "status": "ACTIVE",
+      "qtd_produtos": 0
+    }
+  ],
+  "produtos": [
+    {
+      "id": 4468965,
+      "nome": "3 Brigadeiros tradicionais",
+      "descricao": "Brigadeiro ao leite, coberto com granulado tradicional.",
+      "preco": 12,
+      "categoria": "DOCINHOS",
+      "categoria_id": 528696,
+      "posicao": 0,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468965/bdf428fecopy_3B8CBAC1-BD8D-4AEF-B628-B15ADA2A4BDF.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468965/thumb_bdf428fecopy_3B8CBAC1-BD8D-4AEF-B628-B15ADA2A4BDF.jpeg",
+      "imagem_arquivo": "fotos/3-brigadeiros-tradicionais.jpeg",
+      "slug": "3-brigadeiros-tradicionais",
+      "adicionais": []
+    },
+    {
+      "id": 4468968,
+      "nome": "3 Beijinhos de coco",
+      "descricao": null,
+      "preco": 12,
+      "categoria": "DOCINHOS",
+      "categoria_id": 528696,
+      "posicao": 1,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468968/eb0a18d1copy_BD4547C4-48DF-4D41-8182-1D050EC3961E.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468968/thumb_eb0a18d1copy_BD4547C4-48DF-4D41-8182-1D050EC3961E.jpeg",
+      "imagem_arquivo": "fotos/3-beijinhos-de-coco.jpeg",
+      "slug": "3-beijinhos-de-coco",
+      "adicionais": []
+    },
+    {
+      "id": 4468966,
+      "nome": "12 Brigadeiros tradicionais",
+      "descricao": "Brigadeiro ao leite, coberto com granulado tradicional.",
+      "preco": 39,
+      "categoria": "DOCINHOS",
+      "categoria_id": 528696,
+      "posicao": 3,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468966/7f96e768copy_6CDEC64D-5F31-4D26-A9F0-27A48D7DD5A5.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468966/thumb_7f96e768copy_6CDEC64D-5F31-4D26-A9F0-27A48D7DD5A5.jpeg",
+      "imagem_arquivo": "fotos/12-brigadeiros-tradicionais.jpeg",
+      "slug": "12-brigadeiros-tradicionais",
+      "adicionais": []
+    },
+    {
+      "id": 4887324,
+      "nome": "12 Beijinhos de coco",
+      "descricao": null,
+      "preco": 39,
+      "categoria": "DOCINHOS",
+      "categoria_id": 528696,
+      "posicao": 4,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4887324/6f0a0ad3WhatsApp_Image_2026-08-20_at_15.24.57.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4887324/thumb_6f0a0ad3WhatsApp_Image_2026-08-20_at_15.24.57.jpeg",
+      "imagem_arquivo": "fotos/12-beijinhos-de-coco.jpeg",
+      "slug": "12-beijinhos-de-coco",
+      "adicionais": []
+    },
+    {
+      "id": 4468967,
+      "nome": "12 docinhos 6 beijinhos e 6 brigadeiros",
+      "descricao": "6 brigadeiros tradicionais e 6 beijinhos.",
+      "preco": 39,
+      "categoria": "DOCINHOS",
+      "categoria_id": 528696,
+      "posicao": 6,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468967/0f560eb5copy_10067C7F-9FBC-4886-AFA2-5D679134219A.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468967/thumb_0f560eb5copy_10067C7F-9FBC-4886-AFA2-5D679134219A.jpeg",
+      "imagem_arquivo": "fotos/12-docinhos-6-beijinhos-e-6-brigadeiros.jpeg",
+      "slug": "12-docinhos-6-beijinhos-e-6-brigadeiros",
+      "adicionais": []
+    },
+    {
+      "id": 4471592,
+      "nome": "Fatia Matilda",
+      "descricao": "Massa de chocolate com recheio de brigadeiro cremoso ao leite, acompanhada de uma deliciosa calda de chocolate!",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 1,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471592/8f21ec02WhatsApp_Image_2026-04-18_at_13.18.53.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471592/thumb_8f21ec02WhatsApp_Image_2026-04-18_at_13.18.53.jpeg",
+      "imagem_arquivo": "fotos/fatia-matilda.jpeg",
+      "slug": "fatia-matilda",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4471829,
+      "nome": "Fatia ferrero rocher",
+      "descricao": "Massa de chocolate com recheio de brigadeiro e xerém de amendoim, coberta com calda de chocolate. Uma combinação irresistível para os amantes de doces!",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 8,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471829/b148215eWhatsApp_Image_2026-06-04_at_11.46.13.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471829/thumb_b148215eWhatsApp_Image_2026-06-04_at_11.46.13.jpeg",
+      "imagem_arquivo": "fotos/fatia-ferrero-rocher.jpeg",
+      "slug": "fatia-ferrero-rocher",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4471669,
+      "nome": "Fatia ninho com nutella",
+      "descricao": "Massa branca, recheio de brigadeiro de ninho com nutella. Calda de ninho!",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 13,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471669/3c66bd59WhatsApp_Image_2026-05-29_at_12.00.44__2_.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471669/thumb_3c66bd59WhatsApp_Image_2026-05-29_at_12.00.44__2_.jpeg",
+      "imagem_arquivo": "fotos/fatia-ninho-com-nutella.jpeg",
+      "slug": "fatia-ninho-com-nutella",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4471811,
+      "nome": "Fatia ninho suspiro e morango",
+      "descricao": "Massa branca, recheio de ninho, chantilly, suspiro e morangos. Calda de ninho!",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 14,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": true,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471811/10c10909WhatsApp_Image_2026-07-09_at_12.27.27.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471811/thumb_10c10909WhatsApp_Image_2026-07-09_at_12.27.27.jpeg",
+      "imagem_arquivo": "fotos/fatia-ninho-suspiro-e-morango.jpeg",
+      "slug": "fatia-ninho-suspiro-e-morango",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4471861,
+      "nome": "Fatia laka óreo",
+      "descricao": "Massa branca recheada com brigadeiro branco, pedaços de chocolate branco e biscoito Oreo. Coberto com calda de Ninho.",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 16,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471861/35e00483WhatsApp_Image_2026-07-07_at_13.52.56.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471861/thumb_35e00483WhatsApp_Image_2026-07-07_at_13.52.56.jpeg",
+      "imagem_arquivo": "fotos/fatia-laka-oreo.jpeg",
+      "slug": "fatia-laka-oreo",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4471817,
+      "nome": "Fatia delícia de abacaxi",
+      "descricao": "Massa branca, recheio de brigadeiro branco com pedaços de abacaxi. Calda de ninho!",
+      "preco": 24,
+      "categoria": "FATIAS DE BOLO",
+      "categoria_id": 528697,
+      "posicao": 17,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471817/fe0f71cbWhatsApp_Image_2026-05-29_at_12.00.45__2_.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4471817/thumb_fe0f71cbWhatsApp_Image_2026-05-29_at_12.00.45__2_.jpeg",
+      "imagem_arquivo": "fotos/fatia-delicia-de-abacaxi.jpeg",
+      "slug": "fatia-delicia-de-abacaxi",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468973,
+      "nome": "Bolo no pote Brigadeiro ao leite",
+      "descricao": "Bolo de chocolate com brigadeiro ao leite cremoso. Embalagem 220 ml.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468973/3b1424cdcopy_E0CC30D4-6E5A-433C-9629-F9FEF9CA87EC.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468973/thumb_3b1424cdcopy_E0CC30D4-6E5A-433C-9629-F9FEF9CA87EC.jpeg",
+      "imagem_arquivo": "fotos/bolo-no-pote-brigadeiro-ao-leite.jpeg",
+      "slug": "bolo-no-pote-brigadeiro-ao-leite",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468974,
+      "nome": "Bolo no pote Ninho e brigadeiro",
+      "descricao": "Bolo de chocolate, com brigadeiro ao leite e branquinho. Embalagem 220 ml.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468974/6c47a9f4copy_A9BB3C2B-7214-4D7D-8C2C-86B7CE51C62D.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468974/thumb_6c47a9f4copy_A9BB3C2B-7214-4D7D-8C2C-86B7CE51C62D.jpeg",
+      "imagem_arquivo": "fotos/bolo-no-pote-ninho-e-brigadeiro.jpeg",
+      "slug": "bolo-no-pote-ninho-e-brigadeiro",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468975,
+      "nome": "Bolo no pote delícia de abacaxi",
+      "descricao": "Massa branca, com recheio cremoso de brigadeiro branquinho, com pedaços de abacaxi fresco.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468975/53b764fecopy_4A1674E5-D479-42E5-8256-7EE2FD0D8E50.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468975/thumb_53b764fecopy_4A1674E5-D479-42E5-8256-7EE2FD0D8E50.jpeg",
+      "imagem_arquivo": "fotos/bolo-no-pote-delicia-de-abacaxi.jpeg",
+      "slug": "bolo-no-pote-delicia-de-abacaxi",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468976,
+      "nome": "Bolo no pote Cenoura com brigadeiro",
+      "descricao": "Bolo de cenoura com brigadeiro, bem cremosinho e delicioso.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468976/62af1403copy_E1BE8C3A-F315-4E04-A9A1-F9077530182C.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468976/thumb_62af1403copy_E1BE8C3A-F315-4E04-A9A1-F9077530182C.jpeg",
+      "imagem_arquivo": "fotos/bolo-no-pote-cenoura-com-brigadeiro.jpeg",
+      "slug": "bolo-no-pote-cenoura-com-brigadeiro",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468977,
+      "nome": "Bolo no pote Prestígio",
+      "descricao": "Massa de chocolate, recheio beijinho de coco e brigadeiro cremoso ao leite.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468977/fccc0bdccopy_22383FB7-11A1-4268-8D81-62C06EEF877D.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468977/thumb_fccc0bdccopy_22383FB7-11A1-4268-8D81-62C06EEF877D.jpeg",
+      "imagem_arquivo": "fotos/bolo-no-pote-prestigio.jpeg",
+      "slug": "bolo-no-pote-prestigio",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4472137,
+      "nome": "Bolo no pote brigaleite",
+      "descricao": "Massa de chocolate, recheio de brigadeiro ao leite e doce de leite artesanal.",
+      "preco": 18,
+      "categoria": "BOLO NO POTE 220 ML",
+      "categoria_id": 528698,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472137/enhanced-image-4472137-2026-06-25T17-49-46-620Z.jpg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472137/thumb_enhanced-image-4472137-2026-06-25T17-49-46-620Z.jpg",
+      "imagem_arquivo": "fotos/bolo-no-pote-brigaleite.jpg",
+      "slug": "bolo-no-pote-brigaleite",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4472191,
+      "nome": "Bolo gelado Prestígio",
+      "descricao": "Massa de chocolate, recheio de coco cremoso, coberto de brigadeiro ao leite.",
+      "preco": 14,
+      "categoria": "BOLOS GELADO PEDAÇO",
+      "categoria_id": 528699,
+      "posicao": 4,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472191/f3590647copy_77981B8B-BBC0-490F-BBCA-7B74F18D3CB5.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472191/thumb_f3590647copy_77981B8B-BBC0-490F-BBCA-7B74F18D3CB5.jpeg",
+      "imagem_arquivo": "fotos/bolo-gelado-prestigio.jpeg",
+      "slug": "bolo-gelado-prestigio",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4472240,
+      "nome": "Bolo gelado briganinho",
+      "descricao": "Massa branca com um delicioso recheio de brigadeiro ao leite e brigadeiro branco de ninho. Uma combinação irresistível para quem ama doces.",
+      "preco": 14,
+      "categoria": "BOLOS GELADO PEDAÇO",
+      "categoria_id": 528699,
+      "posicao": 7,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472240/52d2bf9bWhatsApp_Image_2026-08-28_at_12.30.55.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4472240/thumb_52d2bf9bWhatsApp_Image_2026-08-28_at_12.30.55.jpeg",
+      "imagem_arquivo": "fotos/bolo-gelado-briganinho.jpeg",
+      "slug": "bolo-gelado-briganinho",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4969603,
+      "nome": "Bolo vulcão de churros",
+      "descricao": "Massa branca, com um toque de canela, coberta com brigadeiro de doce de leite artesanal. Este bolo pequeno, serve em média 6 pessoas.",
+      "preco": 58,
+      "categoria": "BOLO VULCÃO",
+      "categoria_id": 528700,
+      "posicao": 7,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4969603/51f830d6WhatsApp_Image_2026-08-28_at_12.14.48__1_.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4969603/thumb_51f830d6WhatsApp_Image_2026-08-28_at_12.14.48__1_.jpeg",
+      "imagem_arquivo": "fotos/bolo-vulcao-de-churros.jpeg",
+      "slug": "bolo-vulcao-de-churros",
+      "adicionais": []
+    },
+    {
+      "id": 4473242,
+      "nome": "Bala de brigadeiro",
+      "descricao": "Deliciosa bala de brigadeiro ao leite, cacau 50%. 100gramas",
+      "preco": 14,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 2,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473242/811afac4IMG_3784.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473242/thumb_811afac4IMG_3784.jpeg",
+      "imagem_arquivo": "fotos/bala-de-brigadeiro.jpeg",
+      "slug": "bala-de-brigadeiro",
+      "adicionais": []
+    },
+    {
+      "id": 4473376,
+      "nome": "Pão de mel doce de leite",
+      "descricao": "Recheado com delicioso e cremoso doce de leite artesanal.",
+      "preco": 14,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 3,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473376/85111e0acopy_DFA897ED-75E7-4E1F-9460-BABE56382961.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473376/thumb_85111e0acopy_DFA897ED-75E7-4E1F-9460-BABE56382961.jpeg",
+      "imagem_arquivo": "fotos/pao-de-mel-doce-de-leite.jpeg",
+      "slug": "pao-de-mel-doce-de-leite",
+      "adicionais": []
+    },
+    {
+      "id": 4468987,
+      "nome": "Combo 3 unidades Surpresa de uva",
+      "descricao": "Uva,brigadeiro branquinho,banhada no chocolate.",
+      "preco": 20,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 4,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468987/21702440surpresa_de_uva.jpg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468987/thumb_21702440surpresa_de_uva.jpg",
+      "imagem_arquivo": "fotos/combo-3-unidades-surpresa-de-uva.jpg",
+      "slug": "combo-3-unidades-surpresa-de-uva",
+      "adicionais": []
+    },
+    {
+      "id": 4468986,
+      "nome": "Dose doçura Ninho com nutella",
+      "descricao": "Brigadeiro de colher: sabor ninho intercalado com nutella, 220 ml.",
+      "preco": 26,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 5,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468986/92d7ae15copy_CC078D00-60CA-42B1-B588-4EE6A27BFC83.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468986/thumb_92d7ae15copy_CC078D00-60CA-42B1-B588-4EE6A27BFC83.jpeg",
+      "imagem_arquivo": "fotos/dose-docura-ninho-com-nutella.jpeg",
+      "slug": "dose-docura-ninho-com-nutella",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468985,
+      "nome": "Dose de doçura Brigadeiro ao leite",
+      "descricao": "Brigadeiro ao leite cremoso de colher, 220 ml.",
+      "preco": 26,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 6,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468985/587d3c34copy_DFA632A0-F0D3-402A-A851-A31E57B654D1.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468985/thumb_587d3c34copy_DFA632A0-F0D3-402A-A851-A31E57B654D1.jpeg",
+      "imagem_arquivo": "fotos/dose-de-docura-brigadeiro-ao-leite.jpeg",
+      "slug": "dose-de-docura-brigadeiro-ao-leite",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468984,
+      "nome": "Dose de doçura Brigadeiro e Ninho",
+      "descricao": "Brigadeiro de colher:Brigadeiro ao leite cremoso,e brigadeiro ninho, 220 ml.",
+      "preco": 26,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 7,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468984/b2f9a310copy_EDAD6773-D19D-493F-B281-8C7AB95E944B.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468984/thumb_b2f9a310copy_EDAD6773-D19D-493F-B281-8C7AB95E944B.jpeg",
+      "imagem_arquivo": "fotos/dose-de-docura-brigadeiro-e-ninho.jpeg",
+      "slug": "dose-de-docura-brigadeiro-e-ninho",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4473194,
+      "nome": "Canjica cremosa",
+      "descricao": "Canjica, 250ml.",
+      "preco": 18,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 8,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473194/9a32f35ecopy_7FD77C9E-807D-4A38-8B0A-93402B8A5209.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473194/thumb_9a32f35ecopy_7FD77C9E-807D-4A38-8B0A-93402B8A5209.jpeg",
+      "imagem_arquivo": "fotos/canjica-cremosa.jpeg",
+      "slug": "canjica-cremosa",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        },
+        {
+          "nome": "Canjica complemento",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "Coco",
+              "preco": 0
+            },
+            {
+              "nome": "farofa de paçoca",
+              "preco": 0
+            },
+            {
+              "nome": "canela",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468989,
+      "nome": "Pudim de leite condensado",
+      "descricao": "Pudim individual de leite condensado, com deliciosa calda de caramelo. 250ml",
+      "preco": 16,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 10,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468989/e4e3ffd5copy_BED7C80D-B24C-4F61-892E-B53CD6184DFA.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468989/thumb_e4e3ffd5copy_BED7C80D-B24C-4F61-892E-B53CD6184DFA.jpeg",
+      "imagem_arquivo": "fotos/pudim-de-leite-condensado.jpeg",
+      "slug": "pudim-de-leite-condensado",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468988,
+      "nome": "Bombom de uva",
+      "descricao": "Brigadeiro ao leite, uvas, creme branquinho.",
+      "preco": 20,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 11,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468988/2f8ad6decopy_3896D5CB-6461-49D4-9E46-D8C22DC8A1EA.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468988/thumb_2f8ad6decopy_3896D5CB-6461-49D4-9E46-D8C22DC8A1EA.jpeg",
+      "imagem_arquivo": "fotos/bombom-de-uva.jpeg",
+      "slug": "bombom-de-uva",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468992,
+      "nome": "Banoffe ( torta de banana)",
+      "descricao": "Farofa de biscoito, creme belga, banana caramelizada, doce de leite e chantilly.",
+      "preco": 22,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 12,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468992/97203f30IMG_3083.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468992/thumb_97203f30IMG_3083.jpeg",
+      "imagem_arquivo": "fotos/banoffe-torta-de-banana.jpeg",
+      "slug": "banoffe-torta-de-banana",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468995,
+      "nome": "Brownie ninho e nutella",
+      "descricao": "Brownie tradicional, coberto com ninho e nutella.",
+      "preco": 15,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 14,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468995/543f5688brownie_ninho_e_nutella_1.jpg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468995/thumb_543f5688brownie_ninho_e_nutella_1.jpg",
+      "imagem_arquivo": "fotos/brownie-ninho-e-nutella.jpg",
+      "slug": "brownie-ninho-e-nutella",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468996,
+      "nome": "Brownie c/ ninho nutella e kinder",
+      "descricao": "Pedaço de brownie tradicional, coberto com ninho, nutella e pedaço de kinder.",
+      "preco": 16,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 15,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468996/2db60f3bbrownie_kinder.jpg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468996/thumb_2db60f3bbrownie_kinder.jpg",
+      "imagem_arquivo": "fotos/brownie-c-ninho-nutella-e-kinder.jpg",
+      "slug": "brownie-c-ninho-nutella-e-kinder",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468991,
+      "nome": "Brownie no copo uva",
+      "descricao": "Brigadeiro branco cremoso, uvas, brownie 50% cacau, brigadeiro ao leite e chantilly.",
+      "preco": 22,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 16,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468991/eb674a91copy_88FF85C8-C545-491D-87B3-BC776C042F43.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468991/thumb_eb674a91copy_88FF85C8-C545-491D-87B3-BC776C042F43.jpeg",
+      "imagem_arquivo": "fotos/brownie-no-copo-uva.jpeg",
+      "slug": "brownie-no-copo-uva",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468994,
+      "nome": "Brownie bites",
+      "descricao": "Pedaços de brownie tradicional e 1 mini copo de brigadeiro.",
+      "preco": 19.99,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 17,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468994/0629e98ccopy_BDB0357E-AE35-44D6-8DE1-05FFACA6D849.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468994/thumb_0629e98ccopy_BDB0357E-AE35-44D6-8DE1-05FFACA6D849.jpeg",
+      "imagem_arquivo": "fotos/brownie-bites.jpeg",
+      "slug": "brownie-bites",
+      "adicionais": []
+    },
+    {
+      "id": 4473389,
+      "nome": "Mousse de maracujá trufado com brigadeiro",
+      "descricao": "Mousse de maracujá da fruta e brigadeiro ao leite. 120ml.",
+      "preco": 12,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 22,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473389/9e9ccdeeIMG_3750.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473389/thumb_9e9ccdeeIMG_3750.jpeg",
+      "imagem_arquivo": "fotos/mousse-de-maracuja-trufado-com-brigadeiro.jpeg",
+      "slug": "mousse-de-maracuja-trufado-com-brigadeiro",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4487902,
+      "nome": "Bombom de morango",
+      "descricao": "Brigadeiro ao leite, morangos frescos e um creme delicioso. Ideal para saborear na hora!",
+      "preco": 20,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 28,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4487902/73025c1ccopy_03A88E1E-7E83-4586-8FE5-3F704089C561.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4487902/thumb_73025c1ccopy_03A88E1E-7E83-4586-8FE5-3F704089C561.jpeg",
+      "imagem_arquivo": "fotos/bombom-de-morango.jpeg",
+      "slug": "bombom-de-morango",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468997,
+      "nome": "Cestinha de brownie ninho e brigadeiro",
+      "descricao": "Pedaços de brownie 50% cacau, finalizado com ninho e brigadeiro.",
+      "preco": 24,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 29,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468997/2d66aafdWhatsApp_Image_2026-08-18_at_13.11.32.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468997/thumb_2d66aafdWhatsApp_Image_2026-08-18_at_13.11.32.jpeg",
+      "imagem_arquivo": "fotos/cestinha-de-brownie-ninho-e-brigadeiro.jpeg",
+      "slug": "cestinha-de-brownie-ninho-e-brigadeiro",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468998,
+      "nome": "Cestinha de brownie brigadeiro ao leite",
+      "descricao": "Pedaços de brownie 50% cacau, finalizado com brigadeiro ao leite.",
+      "preco": 24,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 30,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468998/ceccbe57WhatsApp_Image_2026-08-18_at_13.11.31.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468998/thumb_ceccbe57WhatsApp_Image_2026-08-18_at_13.11.31.jpeg",
+      "imagem_arquivo": "fotos/cestinha-de-brownie-brigadeiro-ao-leite.jpeg",
+      "slug": "cestinha-de-brownie-brigadeiro-ao-leite",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4473652,
+      "nome": "Morangoffe",
+      "descricao": "Farofa de biscoito com brigadeiro branquinho, acompanhada de morangos frescos, chantilly e suspiros. Ideal para consumo imediato!",
+      "preco": 22,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 32,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473652/3f1bba9fcopy_6A145D50-282A-42FA-9B11-688FC9B31132.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473652/thumb_3f1bba9fcopy_6A145D50-282A-42FA-9B11-688FC9B31132.jpeg",
+      "imagem_arquivo": "fotos/morangoffe.jpeg",
+      "slug": "morangoffe",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4473600,
+      "nome": "Coxinha de morango",
+      "descricao": "Brigadeiro tradicional com morango, coberto com granulado. Peso médio de 100g.",
+      "preco": 15,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 34,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473600/334f828ecopy_D4CE3BCF-82E6-4D8B-910A-BAC019CD2B80.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473600/thumb_334f828ecopy_D4CE3BCF-82E6-4D8B-910A-BAC019CD2B80.jpeg",
+      "imagem_arquivo": "fotos/coxinha-de-morango.jpeg",
+      "slug": "coxinha-de-morango",
+      "adicionais": []
+    },
+    {
+      "id": 4473702,
+      "nome": "Fondue tropical",
+      "descricao": "Uma deliciosa combinação de frutas (morango e uva) pedaços de brownie 50% cacau, e brigadeiro de colher de ninho e brigadeiro ao leite.",
+      "preco": 24,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 38,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473702/ec4c9d7dWhatsApp_Image_2025-11-18_at_16.06.14.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4473702/thumb_ec4c9d7dWhatsApp_Image_2025-11-18_at_16.06.14.jpeg",
+      "imagem_arquivo": "fotos/fondue-tropical.jpeg",
+      "slug": "fondue-tropical",
+      "adicionais": []
+    },
+    {
+      "id": 4542510,
+      "nome": "Copo de brownie com morango",
+      "descricao": "Deliciosos pedaços de morangos frescos, acompanhados de brigadeiro ao leite cremoso e pedaços de brownie com 50% de cacau. Uma combinação irresistível para os amantes de doces!",
+      "preco": 22,
+      "categoria": "DELÍCIAS",
+      "categoria_id": 528701,
+      "posicao": 39,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4542510/8518501dIMG_3360.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4542510/thumb_8518501dIMG_3360.jpeg",
+      "imagem_arquivo": "fotos/copo-de-brownie-com-morango.jpeg",
+      "slug": "copo-de-brownie-com-morango",
+      "adicionais": [
+        {
+          "nome": "Deseja talher?",
+          "tipo_escolha": "SINGLE",
+          "min": 0,
+          "max": 1,
+          "opcoes": [
+            {
+              "nome": "adicionar talher",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468963,
+      "nome": "Açaí 400 ml",
+      "descricao": "Escolha até 4 acompanhamentos. Acompanha colher!",
+      "preco": 16,
+      "categoria": "AÇAÍ",
+      "categoria_id": 528695,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468963/85d39b25e27.png",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468963/thumb_85d39b25e27.png",
+      "imagem_arquivo": "fotos/acai-400-ml.png",
+      "slug": "acai-400-ml",
+      "adicionais": [
+        {
+          "nome": "Açai",
+          "tipo_escolha": "SUMMABLE",
+          "min": 0,
+          "max": 4,
+          "opcoes": [
+            {
+              "nome": "Sucrilhos",
+              "preco": 0
+            },
+            {
+              "nome": "Chocoball",
+              "preco": 0
+            },
+            {
+              "nome": "Leite condensado",
+              "preco": 0
+            },
+            {
+              "nome": "Granola",
+              "preco": 0
+            },
+            {
+              "nome": "Morango Fruta",
+              "preco": 0
+            },
+            {
+              "nome": "Uva Fruta",
+              "preco": 0
+            },
+            {
+              "nome": "farofa de paçoca",
+              "preco": 0
+            },
+            {
+              "nome": "confete",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468964,
+      "nome": "Açaí trufado com nutella 400ml",
+      "descricao": "Escolha até 4 acompanhamentos. Acompanha colher!",
+      "preco": 23,
+      "categoria": "AÇAÍ",
+      "categoria_id": 528695,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468964/cba59407ee28.png",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468964/thumb_cba59407ee28.png",
+      "imagem_arquivo": "fotos/acai-trufado-com-nutella-400ml.png",
+      "slug": "acai-trufado-com-nutella-400ml",
+      "adicionais": [
+        {
+          "nome": "Açai",
+          "tipo_escolha": "SUMMABLE",
+          "min": 0,
+          "max": 4,
+          "opcoes": [
+            {
+              "nome": "Sucrilhos",
+              "preco": 0
+            },
+            {
+              "nome": "Chocoball",
+              "preco": 0
+            },
+            {
+              "nome": "Leite condensado",
+              "preco": 0
+            },
+            {
+              "nome": "Granola",
+              "preco": 0
+            },
+            {
+              "nome": "Morango Fruta",
+              "preco": 0
+            },
+            {
+              "nome": "Uva Fruta",
+              "preco": 0
+            },
+            {
+              "nome": "farofa de paçoca",
+              "preco": 0
+            },
+            {
+              "nome": "confete",
+              "preco": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4468999,
+      "nome": "Bala de coco beijinho",
+      "descricao": "Desmancha na boca...",
+      "preco": 12,
+      "categoria": "BALA DE COCO ARTESANAL 120G",
+      "categoria_id": 528702,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468999/8f449a82IMG_3063.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4468999/thumb_8f449a82IMG_3063.jpeg",
+      "imagem_arquivo": "fotos/bala-de-coco-beijinho.jpeg",
+      "slug": "bala-de-coco-beijinho",
+      "adicionais": []
+    },
+    {
+      "id": 4497502,
+      "nome": "Bala de coco tradicional 120g",
+      "descricao": "Desmancha na boca...",
+      "preco": 12,
+      "categoria": "BALA DE COCO ARTESANAL 120G",
+      "categoria_id": 528702,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4497502/015d05e2IMG_3198.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4497502/thumb_015d05e2IMG_3198.jpeg",
+      "imagem_arquivo": "fotos/bala-de-coco-tradicional-120g.jpeg",
+      "slug": "bala-de-coco-tradicional-120g",
+      "adicionais": []
+    },
+    {
+      "id": 4469014,
+      "nome": "Cartão recadinho",
+      "descricao": "Escrita feita a mão.",
+      "preco": 2.5,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469014/92580746copy_89874FE8-FE7C-4122-9F35-3578B0515F7F.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469014/thumb_92580746copy_89874FE8-FE7C-4122-9F35-3578B0515F7F.jpeg",
+      "imagem_arquivo": "fotos/cartao-recadinho.jpeg",
+      "slug": "cartao-recadinho",
+      "adicionais": []
+    },
+    {
+      "id": 4469015,
+      "nome": "Brigadeiro-individual-mimo",
+      "descricao": "Blister contendo 1 brigadeiro tradicional ao leite",
+      "preco": 6,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469015/8ea0b1d2copy_B3A25316-77A3-4070-8DB1-F13EF7AC96D6.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469015/thumb_8ea0b1d2copy_B3A25316-77A3-4070-8DB1-F13EF7AC96D6.jpeg",
+      "imagem_arquivo": "fotos/brigadeiro-individual-mimo.jpeg",
+      "slug": "brigadeiro-individual-mimo",
+      "adicionais": []
+    },
+    {
+      "id": 4469016,
+      "nome": "Caixa presenteável 6 brigadeiros",
+      "descricao": "ACOMPANHA SACOLA!",
+      "preco": 29,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469016/9b683229copy_938D5C02-625E-4F10-9BC8-A977656381F0.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469016/thumb_9b683229copy_938D5C02-625E-4F10-9BC8-A977656381F0.jpeg",
+      "imagem_arquivo": "fotos/caixa-presenteavel-6-brigadeiros.jpeg",
+      "slug": "caixa-presenteavel-6-brigadeiros",
+      "adicionais": []
+    },
+    {
+      "id": 4469017,
+      "nome": "Caixa presenteável 12 brigadeiros",
+      "descricao": "ACOMPANHA SACOLA!",
+      "preco": 48,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469017/0336a237copy_9B53D5C7-90BD-452B-A503-1E83E03A4521.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469017/thumb_0336a237copy_9B53D5C7-90BD-452B-A503-1E83E03A4521.jpeg",
+      "imagem_arquivo": "fotos/caixa-presenteavel-12-brigadeiros.jpeg",
+      "slug": "caixa-presenteavel-12-brigadeiros",
+      "adicionais": []
+    },
+    {
+      "id": 4469018,
+      "nome": "Sacola Luxo P",
+      "descricao": "Sacola tamanho pequeno",
+      "preco": 5,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469018/d7bed7dcIMG_3118.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469018/thumb_d7bed7dcIMG_3118.jpeg",
+      "imagem_arquivo": "fotos/sacola-luxo-p.jpeg",
+      "slug": "sacola-luxo-p",
+      "adicionais": []
+    },
+    {
+      "id": 4469019,
+      "nome": "Sacola Luxo M",
+      "descricao": "Sacola tamanho médio",
+      "preco": 6.5,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469019/a06f4ffcIMG_3117.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469019/thumb_a06f4ffcIMG_3117.jpeg",
+      "imagem_arquivo": "fotos/sacola-luxo-m.jpeg",
+      "slug": "sacola-luxo-m",
+      "adicionais": []
+    },
+    {
+      "id": 4469020,
+      "nome": "Sacola Kraft personalizada P",
+      "descricao": null,
+      "preco": 2.5,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469020/b796cc7cIMG_3113.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469020/thumb_b796cc7cIMG_3113.jpeg",
+      "imagem_arquivo": "fotos/sacola-kraft-personalizada-p.jpeg",
+      "slug": "sacola-kraft-personalizada-p",
+      "adicionais": []
+    },
+    {
+      "id": 4469021,
+      "nome": "Sacola Kraft personalizada M",
+      "descricao": null,
+      "preco": 2.8,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469021/f9549bb6IMG_3114.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469021/thumb_f9549bb6IMG_3114.jpeg",
+      "imagem_arquivo": "fotos/sacola-kraft-personalizada-m.jpeg",
+      "slug": "sacola-kraft-personalizada-m",
+      "adicionais": []
+    },
+    {
+      "id": 4469022,
+      "nome": "Sacola Kraft personalizada G",
+      "descricao": null,
+      "preco": 3,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469022/6cdacdb8IMG_3115.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469022/thumb_6cdacdb8IMG_3115.jpeg",
+      "imagem_arquivo": "fotos/sacola-kraft-personalizada-g.jpeg",
+      "slug": "sacola-kraft-personalizada-g",
+      "adicionais": []
+    },
+    {
+      "id": 4480739,
+      "nome": "Bala de brigadeiro presenteàvel",
+      "descricao": "Bala de brigadeiro ao leite com 50% de cacau, irresistível e saborosa. Embalagem de 100g.",
+      "preco": 15,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4480739/4f9b05e9copy_210A7956-9C4D-479D-96ED-D85A8D29379E.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4480739/thumb_4f9b05e9copy_210A7956-9C4D-479D-96ED-D85A8D29379E.jpeg",
+      "imagem_arquivo": "fotos/bala-de-brigadeiro-presenteavel.jpeg",
+      "slug": "bala-de-brigadeiro-presenteavel",
+      "adicionais": []
+    },
+    {
+      "id": 4480852,
+      "nome": "Baleiro de vidro 350g bala de brigadeiro",
+      "descricao": "Baleiro de vidro com 350g de balas de brigadeiro com 50% de cacau. Inclui sacola para facilitar o transporte e presentear!",
+      "preco": 49.9,
+      "categoria": "PRESENTEAR",
+      "categoria_id": 528704,
+      "posicao": null,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": false,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4480852/89f58534copy_ECE82345-553C-4499-A66D-63602A17A1CC.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4480852/thumb_89f58534copy_ECE82345-553C-4499-A66D-63602A17A1CC.jpeg",
+      "imagem_arquivo": "fotos/baleiro-de-vidro-350g-bala-de-brigadeiro.jpeg",
+      "slug": "baleiro-de-vidro-350g-bala-de-brigadeiro",
+      "adicionais": []
+    },
+    {
+      "id": 4469000,
+      "nome": "Água crystal sem gás 500 ml",
+      "descricao": null,
+      "preco": 4,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 0,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469000/96609d02IMG_3057.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469000/thumb_96609d02IMG_3057.jpeg",
+      "imagem_arquivo": "fotos/agua-crystal-sem-gas-500-ml.jpeg",
+      "slug": "agua-crystal-sem-gas-500-ml",
+      "adicionais": []
+    },
+    {
+      "id": 4469001,
+      "nome": "Água crystal com gás",
+      "descricao": "Conteúdo 500ml",
+      "preco": 5,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 1,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469001/4cde39bbIMG_3058.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469001/thumb_4cde39bbIMG_3058.jpeg",
+      "imagem_arquivo": "fotos/agua-crystal-com-gas.jpeg",
+      "slug": "agua-crystal-com-gas",
+      "adicionais": []
+    },
+    {
+      "id": 4469002,
+      "nome": "Mini guaraná Antarctica 200 ml",
+      "descricao": null,
+      "preco": 4,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 3,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469002/4fad65a4IMG_3055.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469002/thumb_4fad65a4IMG_3055.jpeg",
+      "imagem_arquivo": "fotos/mini-guarana-antarctica-200-ml.jpeg",
+      "slug": "mini-guarana-antarctica-200-ml",
+      "adicionais": []
+    },
+    {
+      "id": 4469004,
+      "nome": "Coca-cola mini 200 ml",
+      "descricao": null,
+      "preco": 4,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 4,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469004/10624064IMG_3054.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469004/thumb_10624064IMG_3054.jpeg",
+      "imagem_arquivo": "fotos/coca-cola-mini-200-ml.jpeg",
+      "slug": "coca-cola-mini-200-ml",
+      "adicionais": []
+    },
+    {
+      "id": 4469005,
+      "nome": "Coca-cola pet zero",
+      "descricao": "200ml",
+      "preco": 4,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 5,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469005/enhanced-image-4469005-2026-06-23T16-01-35-494Z.jpg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469005/thumb_enhanced-image-4469005-2026-06-23T16-01-35-494Z.jpg",
+      "imagem_arquivo": "fotos/coca-cola-pet-zero.jpg",
+      "slug": "coca-cola-pet-zero",
+      "adicionais": []
+    },
+    {
+      "id": 4469003,
+      "nome": "Coca-cola lata 350 ml",
+      "descricao": null,
+      "preco": 7,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 7,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469003/402b52c1IMG_3062.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469003/thumb_402b52c1IMG_3062.jpeg",
+      "imagem_arquivo": "fotos/coca-cola-lata-350-ml.jpeg",
+      "slug": "coca-cola-lata-350-ml",
+      "adicionais": []
+    },
+    {
+      "id": 4469006,
+      "nome": "Coca-cola lata zero",
+      "descricao": null,
+      "preco": 7,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 8,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469006/1eccd938IMG_3056.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4469006/thumb_1eccd938IMG_3056.jpeg",
+      "imagem_arquivo": "fotos/coca-cola-lata-zero.jpeg",
+      "slug": "coca-cola-lata-zero",
+      "adicionais": []
+    },
+    {
+      "id": 4470198,
+      "nome": "Guaraná Antárctica 350ml",
+      "descricao": null,
+      "preco": 7,
+      "categoria": "BEBIDAS",
+      "categoria_id": 528703,
+      "posicao": 10,
+      "unidade": "UN",
+      "status": "ACTIVE",
+      "destaque": false,
+      "provavel_fora_da_vitrine": true,
+      "imagem_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4470198/2aee8d2cIMG_3060.jpeg",
+      "thumbnail_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/item/image/4470198/thumb_2aee8d2cIMG_3060.jpeg",
+      "imagem_arquivo": "fotos/guarana-antarctica-350ml.jpeg",
+      "slug": "guarana-antarctica-350ml",
+      "adicionais": []
+    }
+  ]
+}

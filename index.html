@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loucas por Brigadeiro — Doceria em São Miguel Paulista</title>
+<meta name="description" content="Doces, bolos e brigadeiros da Loucas por Brigadeiro. Monta sua lista e manda a encomenda no WhatsApp.">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png">
+<link rel="apple-touch-icon" href="logo/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CORES DA MARCA — amostradas do logo da loja
+   ============================================================ */
+:root{
+  /* Paleta oficial da marca (manual da designer, com Pantone) */
+  --marrom-forte: #502C1E;  /* Pantone 4625 C - principal - titulo */
+  --marrom:       #795035;  /* Pantone 7525 C - principal - texto */
+  --azul:         #7CA7AD;  /* Pantone 5493 C - principal - tarja e borda */
+  --creme-faixa:  #F2DAB2;  /* Pantone 7506 C - secundaria - faixa de secao */
+  --rosa:         #F5ACB8;  /* Pantone 700 C  - secundaria */
+  /* derivadas: o azul oficial e claro demais pra levar texto branco (2.6:1),
+     entao o botao usa ele escurecido a 60%, que passa em qualquer fundo daqui */
+  --azul-forte:   #4A6468;  /* botao, preco, filtro ativo */
+  --azul-fundo:   #3B4F52;  /* hover do botao */
+  --creme:        #FBF3E6;  /* fundo da pagina, o creme claro do arquivo do logo */
+  --branco:       #FFFFFF;
+  --linha:        #E3D3BC;  /* borda discreta */
+
+  /* Tipografia: Montserrat e a do kit. As outras duas do kit sao compradas
+     (Witch Beauty e Motesar), entao entram equivalentes com licenca aberta. */
+  --fonte-titulo: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --fonte-texto:  'Montserrat', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-script: 'Parisienne', 'Playfair Display', cursive;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--creme);
+  color:var(--marrom);
+  font-family:var(--fonte-texto);
+  font-size:16px;
+  line-height:1.5;
+  /* a Playfair vem com algarismo antigo por padrao (o 3, o 4 e o 9 descem
+     abaixo da linha). Em preco isso parece erro, entao forco o alinhado. */
+  font-variant-numeric: lining-nums;
+}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--fonte-titulo);color:var(--marrom-forte);margin:0;line-height:1.15}
+p{margin:0}
+
+/* foco de teclado sempre visivel */
+:focus-visible{outline:3px solid var(--azul-forte);outline-offset:2px;border-radius:4px}
+
+.envelope{max-width:1080px;margin:0 auto;padding:0 14px}
+
+/* ---------- cabecalho ---------- */
+.topo{
+  background:var(--branco);
+  border-bottom:2px solid var(--azul);
+  padding:14px 0;
+}
+.marca{margin:0;line-height:0}
+.marca img{width:212px;height:auto;display:block}
+.marca span{font-family:var(--fonte-titulo);font-size:1.32rem;font-weight:700;
+  color:var(--marrom-forte);line-height:1.15;letter-spacing:-.01em}
+@media(max-width:420px){.marca img{width:178px}}
+.topo .cidade{
+  font-size:.78rem;color:var(--azul-forte);font-weight:700;
+  text-transform:uppercase;letter-spacing:.11em;margin-top:7px;
+}
+
+/* ---------- abertura ---------- */
+.abertura{padding:26px 0 20px}
+.abertura p{max-width:44ch;font-size:1.06rem}
+.abertura .horario{
+  margin-top:12px;font-size:.94rem;color:var(--marrom);
+  border-left:3px solid var(--azul);padding-left:10px;
+}
+
+/* ---------- os dois caminhos ---------- */
+.caminhos{display:grid;gap:12px;grid-template-columns:1fr;margin:22px -14px 8px;
+  position:relative;padding:26px 20px;border-radius:12px;overflow:hidden}
+/* textura do pattern oficial, so nesta faixa, que nao tem foto */
+.caminhos::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('logo/pattern-cupcake.webp') repeat;background-size:172px;opacity:.09}
+.caminho{position:relative}
+@media(min-width:680px){.caminhos{grid-template-columns:1fr 1fr}}
+.caminho{padding:16px 16px 18px;border-radius:10px}
+.caminho h2{font-size:1.06rem;font-weight:700;margin-bottom:6px}
+.caminho p{font-size:.94rem}
+.caminho-encomenda{background:var(--branco);border:2px solid var(--azul)}
+.caminho-agora{background:var(--azul);border:2px solid var(--azul)}
+.caminho-agora h2{color:var(--marrom-forte)}
+.caminho-agora p{color:var(--marrom-forte)}
+
+/* ---------- botoes ---------- */
+.botao{
+  display:inline-block;font-family:var(--fonte-texto);font-size:.96rem;font-weight:700;
+  padding:11px 18px;border-radius:8px;border:2px solid transparent;
+  cursor:pointer;text-decoration:none;text-align:center;
+  transition:background-color .15s ease, border-color .15s ease;
+}
+.botao-azul{background:var(--azul-forte);color:#fff;border-color:var(--azul-forte)}
+.botao-azul:hover{background:var(--azul-fundo);border-color:var(--azul-fundo)}
+.caminho-agora .botao{margin-top:12px;background:var(--branco);color:var(--marrom-forte);border-color:var(--marrom-forte)}
+.caminho-agora .botao:hover{background:var(--creme)}
+
+/* ---------- filtro de categoria ---------- */
+.filtros{
+  position:sticky;top:0;z-index:30;
+  background:var(--creme);border-bottom:1px solid var(--linha);
+  padding:10px 0;margin-top:18px;
+}
+.filtros-rolagem{display:flex;gap:8px;overflow-x:auto;padding:2px 14px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.filtros-rolagem::-webkit-scrollbar{height:5px}
+.filtros-rolagem::-webkit-scrollbar-thumb{background:var(--linha);border-radius:3px}
+.filtro{
+  flex:0 0 auto;font-family:var(--fonte-texto);font-size:.74rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;
+  padding:8px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;
+  background:var(--branco);color:var(--marrom);border:1.5px solid var(--linha);
+}
+.filtro:hover{border-color:var(--azul)}
+.filtro[aria-pressed="true"]{background:var(--azul-forte);color:#fff;border-color:var(--azul-forte)}
+
+/* ---------- grade de produtos ---------- */
+.grupo{padding-top:26px}
+.grupo-titulo{
+  font-family:var(--fonte-texto);font-size:.76rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.13em;color:var(--azul-forte);
+  padding-bottom:8px;border-bottom:1.5px solid var(--azul);margin-bottom:14px;
+}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.produto{
+  background:var(--branco);border:1px solid var(--linha);border-radius:10px;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa)}
+.produto-corpo{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1;gap:5px}
+.produto-nome{font-family:var(--fonte-titulo);font-size:.98rem;font-weight:600;color:var(--marrom-forte);line-height:1.2}
+.produto-desc{font-size:.82rem;line-height:1.35;color:var(--marrom);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.produto-preco{font-family:var(--fonte-titulo);font-size:1.06rem;font-weight:700;color:var(--azul-forte);margin-top:auto;padding-top:4px}
+.produto .botao{width:100%;padding:9px 10px;font-size:.88rem}
+.produto .botao.posto{background:var(--branco);color:var(--azul-forte);border-color:var(--azul-forte)}
+
+/* ---------- barra fixa da lista ---------- */
+.barra{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--marrom-forte);color:#fff;
+  padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px;
+}
+.barra[hidden]{display:none}
+.barra-resumo{flex:1;min-width:0;font-size:.88rem;line-height:1.3}
+.barra-resumo strong{display:block;font-size:1.02rem;font-family:var(--fonte-titulo)}
+.barra .botao{background:var(--azul-forte);color:#fff;border-color:var(--azul-forte);flex:0 0 auto}
+.barra .botao:hover{background:var(--azul);border-color:var(--azul);color:var(--marrom-forte)}
+
+/* ---------- painel da lista ---------- */
+.fundo-escuro{position:fixed;inset:0;background:rgba(46,32,20,.55);z-index:50}
+.fundo-escuro[hidden]{display:none}
+.painel{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--creme);border-top:3px solid var(--azul);
+  border-radius:14px 14px 0 0;max-height:86vh;display:flex;flex-direction:column;
+}
+.painel[hidden]{display:none}
+@media(min-width:680px){.painel{left:auto;right:16px;bottom:16px;width:420px;border-radius:14px;border:3px solid var(--azul)}}
+.painel-topo{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 10px;border-bottom:1px solid var(--linha)}
+.painel-topo h2{font-family:var(--fonte-script);font-size:1.75rem;font-weight:400;flex:1;line-height:1}
+.painel-topo p{font-size:.85rem;margin-top:3px}
+.fechar{
+  background:none;border:1.5px solid var(--linha);border-radius:6px;cursor:pointer;
+  width:32px;height:32px;flex:0 0 auto;color:var(--marrom-forte);font-size:1.1rem;line-height:1;
+}
+.fechar:hover{border-color:var(--marrom)}
+.painel-itens{overflow-y:auto;padding:6px 16px;flex:1}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--linha)}
+.item-texto{flex:1;min-width:0}
+.item-nome{font-size:.92rem;font-weight:700;color:var(--marrom-forte)}
+.item-preco{font-size:.85rem}
+.qtd{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.qtd button{
+  width:30px;height:30px;border:1.5px solid var(--linha);background:var(--branco);
+  color:var(--marrom-forte);border-radius:6px;cursor:pointer;font-size:1rem;line-height:1;
+}
+.qtd button:hover{border-color:var(--azul-forte)}
+.qtd span{min-width:26px;text-align:center;font-weight:700;font-size:.92rem}
+.painel-pe{padding:12px 16px 16px;border-top:1px solid var(--linha);background:var(--creme)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.total strong{font-family:var(--fonte-titulo);font-size:1.3rem;color:var(--marrom-forte)}
+.painel-pe .botao{width:100%}
+.painel-aviso{font-size:.82rem;margin-top:9px;text-align:center}
+
+/* ---------- rodape ---------- */
+.rodape{background:var(--creme-faixa);border-top:2px solid var(--azul);margin-top:38px;
+  padding:28px 0 34px;padding-bottom:calc(34px + 92px)} /* 92px de respiro pra barra fixa */
+.rodape-grade{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:680px){.rodape-grade{grid-template-columns:1fr 1fr}}
+.rodape h2{font-family:var(--fonte-texto);font-size:.76rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.13em;color:var(--azul-forte);margin-bottom:7px}
+.rodape p,.rodape a{font-size:.94rem}
+.rodape a{color:var(--marrom);text-decoration:underline;text-underline-offset:2px}
+.rodape a:hover{color:var(--azul-forte)}
+.rodape .botao{margin-top:9px;text-decoration:none}
+.rodape .botao-azul{color:#fff}
+.rodape .botao-azul:hover{color:#fff}
+.rodape .botao-azul:hover{background:var(--azul-fundo)}
+.rodape-fim{margin-top:24px;padding-top:16px;border-top:1px solid var(--linha);font-size:.82rem}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="envelope">
+    <h1 class="marca">
+      <img src="logo/logo-horizontal.png" width="640" height="220"
+           alt="Loucas por Brigadeiro"
+           onerror="this.remove(); document.getElementById('nome-escrito').hidden = false">
+      <span id="nome-escrito" hidden>Loucas por Brigadeiro</span>
+    </h1>
+    <div class="cidade">São Miguel Paulista &middot; São Paulo</div>
+  </div>
+</header>
+
+<main class="envelope">
+
+  <section class="abertura">
+    <p>Escolhe o que você quer, monta a lista e manda pra gente no WhatsApp.
+       A gente acerta data, quantidade e o resto por lá.</p>
+    <p class="horario">Loja aberta de segunda a sábado, das 12h45 às 17h45. Domingo a gente descansa.</p>
+  </section>
+
+  <section class="caminhos">
+    <div class="caminho caminho-encomenda">
+      <h2>Encomenda</h2>
+      <p>É o que você monta aqui embaixo. Serve pra festa, pra presente e pra
+         quando você quer combinar antes. Não sai na hora.</p>
+    </div>
+    <div class="caminho caminho-agora">
+      <h2>Quer receber agora</h2>
+      <p>Entrega de hoje é pelo CardápioWeb, com a loja aberta.</p>
+      <a class="botao" href="https://app.cardapioweb.com/loucas_por_brigadeiro"
+         target="_blank" rel="noopener">Ir pro CardápioWeb</a>
+    </div>
+  </section>
+
+  <nav class="filtros" aria-label="Filtrar por categoria">
+    <div class="filtros-rolagem" id="filtros"></div>
+  </nav>
+
+  <div id="vitrine"></div>
+
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <div class="rodape-grade">
+      <div>
+        <h2>Onde a gente fica</h2>
+        <p>Av. Pires do Rio, 1949a<br>Vila Chavantes &middot; São Paulo, SP</p>
+        <p style="margin-top:10px">Segunda a sábado, 12h45 às 17h45<br>Domingo fechado</p>
+      </div>
+      <div>
+        <h2>Falar com a gente</h2>
+        <p><a href="https://instagram.com/loucasporbrigadeiro17" target="_blank" rel="noopener">@loucasporbrigadeiro17</a></p>
+        <p style="margin-top:14px">Pra receber hoje, sem encomendar antes:</p>
+        <a class="botao botao-azul" href="https://app.cardapioweb.com/loucas_por_brigadeiro"
+           target="_blank" rel="noopener">Ir pro CardápioWeb</a>
+      </div>
+    </div>
+    <p class="rodape-fim">Loucas por Brigadeiro &middot; Doceria</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra" hidden>
+  <div class="barra-resumo">
+    <strong id="barra-total">R$ 0,00</strong>
+    <span id="barra-qtd">nenhum item</span>
+  </div>
+  <button class="botao" id="abrir-lista" type="button">Ver a lista</button>
+</div>
+
+<div class="fundo-escuro" id="fundo" hidden></div>
+
+<section class="painel" id="painel" hidden role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
+  <div class="painel-topo">
+    <div>
+      <h2 id="painel-titulo">Sua encomenda</h2>
+      <p>Confere a lista. O pedido vai pro WhatsApp e a gente combina data e entrega.</p>
+    </div>
+    <button class="fechar" id="fechar-painel" type="button" aria-label="Fechar a lista">&times;</button>
+  </div>
+  <div class="painel-itens" id="painel-itens"></div>
+  <div class="painel-pe">
+    <div class="total"><span>Total</span><strong id="painel-total">R$ 0,00</strong></div>
+    <a class="botao botao-azul" id="botao-whatsapp" href="#" target="_blank" rel="noopener">Abrir o WhatsApp com a encomenda</a>
+    <p class="painel-aviso">Pra receber hoje, o caminho é o <a href="https://app.cardapioweb.com/loucas_por_brigadeiro" target="_blank" rel="noopener">CardápioWeb</a>.</p>
+  </div>
+</section>
+
+<script>
+/* ================================================================
+   PRODUTOS DA VITRINE
+
+   Pra mexer aqui você não precisa saber programar. Cada linha entre
+   { e } é um produto. Copia uma linha inteira, cola embaixo e troca
+   o que estiver entre aspas.
+
+     categoria  o grupo do produto. Uma categoria nova vira botão de
+                filtro sozinha, escrita exatamente igual em todos os
+                produtos dela.
+     nome       o nome que aparece no site
+     preco      só número, ponto no lugar da vírgula. 24.50 vira R$ 24,50
+     descricao  uma frase curta. Pode deixar "" se não tiver
+     foto       o caminho do arquivo dentro da pasta fotos/
+
+   Pra tirar um produto do ar, apaga a linha dele.
+   ATENÇÃO: cada linha termina com vírgula. Não tira a vírgula.
+   ================================================================ */
+
+const PRODUTOS = [
+  // DOCINHOS
+  { categoria: "DOCINHOS", nome: "3 Brigadeiros tradicionais", preco: 12.00, descricao: "Brigadeiro ao leite, coberto com granulado tradicional.", foto: "fotos/3-brigadeiros-tradicionais.webp" },
+  { categoria: "DOCINHOS", nome: "3 Beijinhos de coco", preco: 12.00, descricao: "", foto: "fotos/3-beijinhos-de-coco.webp" },
+  { categoria: "DOCINHOS", nome: "12 Brigadeiros tradicionais", preco: 39.00, descricao: "Brigadeiro ao leite, coberto com granulado tradicional.", foto: "fotos/12-brigadeiros-tradicionais.webp" },
+  { categoria: "DOCINHOS", nome: "12 Beijinhos de coco", preco: 39.00, descricao: "", foto: "fotos/12-beijinhos-de-coco.webp" },
+  { categoria: "DOCINHOS", nome: "12 docinhos 6 beijinhos e 6 brigadeiros", preco: 39.00, descricao: "6 brigadeiros tradicionais e 6 beijinhos.", foto: "fotos/12-docinhos-6-beijinhos-e-6-brigadeiros.webp" },
+
+  // FATIAS DE BOLO
+  { categoria: "FATIAS DE BOLO", nome: "Fatia Matilda", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro cremoso ao leite, acompanhada de uma deliciosa calda de chocolate!", foto: "fotos/fatia-matilda.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Fatia ferrero rocher", preco: 24.00, descricao: "Massa de chocolate com recheio de brigadeiro e xerém de amendoim, coberta com calda de chocolate. Uma combinação irresistível para os amantes de doces!", foto: "fotos/fatia-ferrero-rocher.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Fatia ninho com nutella", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro de ninho com nutella. Calda de ninho!", foto: "fotos/fatia-ninho-com-nutella.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Fatia ninho suspiro e morango", preco: 24.00, descricao: "Massa branca, recheio de ninho, chantilly, suspiro e morangos. Calda de ninho!", foto: "fotos/fatia-ninho-suspiro-e-morango.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Fatia laka óreo", preco: 24.00, descricao: "Massa branca recheada com brigadeiro branco, pedaços de chocolate branco e biscoito Oreo. Coberto com calda de Ninho.", foto: "fotos/fatia-laka-oreo.webp" },
+  { categoria: "FATIAS DE BOLO", nome: "Fatia delícia de abacaxi", preco: 24.00, descricao: "Massa branca, recheio de brigadeiro branco com pedaços de abacaxi. Calda de ninho!", foto: "fotos/fatia-delicia-de-abacaxi.webp" },
+
+  // BOLO NO POTE 220 ML
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Brigadeiro ao leite", preco: 18.00, descricao: "Bolo de chocolate com brigadeiro ao leite cremoso. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-brigadeiro-ao-leite.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Ninho e brigadeiro", preco: 18.00, descricao: "Bolo de chocolate, com brigadeiro ao leite e branquinho. Embalagem 220 ml.", foto: "fotos/bolo-no-pote-ninho-e-brigadeiro.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote delícia de abacaxi", preco: 18.00, descricao: "Massa branca, com recheio cremoso de brigadeiro branquinho, com pedaços de abacaxi fresco.", foto: "fotos/bolo-no-pote-delicia-de-abacaxi.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Cenoura com brigadeiro", preco: 18.00, descricao: "Bolo de cenoura com brigadeiro, bem cremosinho e delicioso.", foto: "fotos/bolo-no-pote-cenoura-com-brigadeiro.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote Prestígio", preco: 18.00, descricao: "Massa de chocolate, recheio beijinho de coco e brigadeiro cremoso ao leite.", foto: "fotos/bolo-no-pote-prestigio.webp" },
+  { categoria: "BOLO NO POTE 220 ML", nome: "Bolo no pote brigaleite", preco: 18.00, descricao: "Massa de chocolate, recheio de brigadeiro ao leite e doce de leite artesanal.", foto: "fotos/bolo-no-pote-brigaleite.webp" },
+
+  // BOLOS GELADO PEDAÇO
+  { categoria: "BOLOS GELADO PEDAÇO", nome: "Bolo gelado Prestígio", preco: 14.00, descricao: "Massa de chocolate, recheio de coco cremoso, coberto de brigadeiro ao leite.", foto: "fotos/bolo-gelado-prestigio.webp" },
+  { categoria: "BOLOS GELADO PEDAÇO", nome: "Bolo gelado briganinho", preco: 14.00, descricao: "Massa branca com um delicioso recheio de brigadeiro ao leite e brigadeiro branco de ninho. Uma combinação irresistível para quem ama doces.", foto: "fotos/bolo-gelado-briganinho.webp" },
+
+  // BOLO VULCÃO
+  { categoria: "BOLO VULCÃO", nome: "Bolo vulcão de churros", preco: 58.00, descricao: "Massa branca, com um toque de canela, coberta com brigadeiro de doce de leite artesanal. Este bolo pequeno, serve em média 6 pessoas.", foto: "fotos/bolo-vulcao-de-churros.webp" },
+
+  // DELÍCIAS
+  { categoria: "DELÍCIAS", nome: "Bala de brigadeiro", preco: 14.00, descricao: "Deliciosa bala de brigadeiro ao leite, cacau 50%. 100gramas", foto: "fotos/bala-de-brigadeiro.webp" },
+  { categoria: "DELÍCIAS", nome: "Pão de mel doce de leite", preco: 14.00, descricao: "Recheado com delicioso e cremoso doce de leite artesanal.", foto: "fotos/pao-de-mel-doce-de-leite.webp" },
+  { categoria: "DELÍCIAS", nome: "Combo 3 unidades Surpresa de uva", preco: 20.00, descricao: "Uva,brigadeiro branquinho,banhada no chocolate.", foto: "fotos/combo-3-unidades-surpresa-de-uva.webp" },
+  { categoria: "DELÍCIAS", nome: "Dose doçura Ninho com nutella", preco: 26.00, descricao: "Brigadeiro de colher: sabor ninho intercalado com nutella, 220 ml.", foto: "fotos/dose-docura-ninho-com-nutella.webp" },
+  { categoria: "DELÍCIAS", nome: "Dose de doçura Brigadeiro ao leite", preco: 26.00, descricao: "Brigadeiro ao leite cremoso de colher, 220 ml.", foto: "fotos/dose-de-docura-brigadeiro-ao-leite.webp" },
+  { categoria: "DELÍCIAS", nome: "Dose de doçura Brigadeiro e Ninho", preco: 26.00, descricao: "Brigadeiro de colher:Brigadeiro ao leite cremoso,e brigadeiro ninho, 220 ml.", foto: "fotos/dose-de-docura-brigadeiro-e-ninho.webp" },
+  { categoria: "DELÍCIAS", nome: "Canjica cremosa", preco: 18.00, descricao: "Canjica, 250ml.", foto: "fotos/canjica-cremosa.webp" },
+  { categoria: "DELÍCIAS", nome: "Pudim de leite condensado", preco: 16.00, descricao: "Pudim individual de leite condensado, com deliciosa calda de caramelo. 250ml", foto: "fotos/pudim-de-leite-condensado.webp" },
+  { categoria: "DELÍCIAS", nome: "Bombom de uva", preco: 20.00, descricao: "Brigadeiro ao leite, uvas, creme branquinho.", foto: "fotos/bombom-de-uva.webp" },
+  { categoria: "DELÍCIAS", nome: "Banoffe ( torta de banana)", preco: 22.00, descricao: "Farofa de biscoito, creme belga, banana caramelizada, doce de leite e chantilly.", foto: "fotos/banoffe-torta-de-banana.webp" },
+  { categoria: "DELÍCIAS", nome: "Brownie ninho e nutella", preco: 15.00, descricao: "Brownie tradicional, coberto com ninho e nutella.", foto: "fotos/brownie-ninho-e-nutella.webp" },
+  { categoria: "DELÍCIAS", nome: "Brownie c/ ninho nutella e kinder", preco: 16.00, descricao: "Pedaço de brownie tradicional, coberto com ninho, nutella e pedaço de kinder.", foto: "fotos/brownie-c-ninho-nutella-e-kinder.webp" },
+  { categoria: "DELÍCIAS", nome: "Brownie no copo uva", preco: 22.00, descricao: "Brigadeiro branco cremoso, uvas, brownie 50% cacau, brigadeiro ao leite e chantilly.", foto: "fotos/brownie-no-copo-uva.webp" },
+  { categoria: "DELÍCIAS", nome: "Brownie bites", preco: 19.99, descricao: "Pedaços de brownie tradicional e 1 mini copo de brigadeiro.", foto: "fotos/brownie-bites.webp" },
+  { categoria: "DELÍCIAS", nome: "Mousse de maracujá trufado com brigadeiro", preco: 12.00, descricao: "Mousse de maracujá da fruta e brigadeiro ao leite. 120ml.", foto: "fotos/mousse-de-maracuja-trufado-com-brigadeiro.webp" },
+  { categoria: "DELÍCIAS", nome: "Bombom de morango", preco: 20.00, descricao: "Brigadeiro ao leite, morangos frescos e um creme delicioso. Ideal para saborear na hora!", foto: "fotos/bombom-de-morango.webp" },
+  { categoria: "DELÍCIAS", nome: "Cestinha de brownie ninho e brigadeiro", preco: 24.00, descricao: "Pedaços de brownie 50% cacau, finalizado com ninho e brigadeiro.", foto: "fotos/cestinha-de-brownie-ninho-e-brigadeiro.webp" },
+  { categoria: "DELÍCIAS", nome: "Cestinha de brownie brigadeiro ao leite", preco: 24.00, descricao: "Pedaços de brownie 50% cacau, finalizado com brigadeiro ao leite.", foto: "fotos/cestinha-de-brownie-brigadeiro-ao-leite.webp" },
+  { categoria: "DELÍCIAS", nome: "Morangoffe", preco: 22.00, descricao: "Farofa de biscoito com brigadeiro branquinho, acompanhada de morangos frescos, chantilly e suspiros. Ideal para consumo imediato!", foto: "fotos/morangoffe.webp" },
+  { categoria: "DELÍCIAS", nome: "Coxinha de morango", preco: 15.00, descricao: "Brigadeiro tradicional com morango, coberto com granulado. Peso médio de 100g.", foto: "fotos/coxinha-de-morango.webp" },
+  { categoria: "DELÍCIAS", nome: "Fondue tropical", preco: 24.00, descricao: "Uma deliciosa combinação de frutas (morango e uva) pedaços de brownie 50% cacau, e brigadeiro de colher de ninho e brigadeiro ao leite.", foto: "fotos/fondue-tropical.webp" },
+  { categoria: "DELÍCIAS", nome: "Copo de brownie com morango", preco: 22.00, descricao: "Deliciosos pedaços de morangos frescos, acompanhados de brigadeiro ao leite cremoso e pedaços de brownie com 50% de cacau. Uma combinação irresistível para os amantes de doces!", foto: "fotos/copo-de-brownie-com-morango.webp" },
+
+  // AÇAÍ
+  { categoria: "AÇAÍ", nome: "Açaí 400 ml", preco: 16.00, descricao: "Escolha até 4 acompanhamentos. Acompanha colher!", foto: "fotos/acai-400-ml.png" },
+  { categoria: "AÇAÍ", nome: "Açaí trufado com nutella 400ml", preco: 23.00, descricao: "Escolha até 4 acompanhamentos. Acompanha colher!", foto: "fotos/acai-trufado-com-nutella-400ml.png" },
+
+  // BALA DE COCO ARTESANAL 120G
+  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Bala de coco beijinho", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-beijinho.webp" },
+  { categoria: "BALA DE COCO ARTESANAL 120G", nome: "Bala de coco tradicional 120g", preco: 12.00, descricao: "Desmancha na boca...", foto: "fotos/bala-de-coco-tradicional-120g.webp" },
+
+  // PRESENTEAR
+  { categoria: "PRESENTEAR", nome: "Brigadeiro-individual-mimo", preco: 6.00, descricao: "Blister contendo 1 brigadeiro tradicional ao leite", foto: "fotos/brigadeiro-individual-mimo.webp" },
+  { categoria: "PRESENTEAR", nome: "Caixa presenteável 6 brigadeiros", preco: 29.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-6-brigadeiros.webp" },
+  { categoria: "PRESENTEAR", nome: "Caixa presenteável 12 brigadeiros", preco: 48.00, descricao: "ACOMPANHA SACOLA!", foto: "fotos/caixa-presenteavel-12-brigadeiros.webp" },
+  { categoria: "PRESENTEAR", nome: "Bala de brigadeiro presenteável", preco: 15.00, descricao: "Bala de brigadeiro ao leite com 50% de cacau, irresistível e saborosa. Embalagem de 100g.", foto: "fotos/bala-de-brigadeiro-presenteavel.webp" },
+  { categoria: "PRESENTEAR", nome: "Baleiro de vidro 350g bala de brigadeiro", preco: 49.90, descricao: "Baleiro de vidro com 350g de balas de brigadeiro com 50% de cacau. Inclui sacola para facilitar o transporte e presentear!", foto: "fotos/baleiro-de-vidro-350g-bala-de-brigadeiro.webp" },
+  /* ==============================================================
+     ESPAÇO PARA OS PRODUTOS DE FESTA
+     Cento de brigadeiro, kit festa, bolo inteiro, docinho
+     personalizado com aplique, doce por tema.
+
+     Ainda não estão aqui porque esses preços não existem no
+     CardápioWeb — eles vêm da loja. Nada foi inventado.
+
+     Pra adicionar: tira as duas barras // do começo das linhas
+     abaixo, preenche e repete quantas vezes precisar.
+
+  { categoria: "FESTA", nome: "", preco: 0.00, descricao: "", foto: "fotos/" },
+  { categoria: "FESTA", nome: "", preco: 0.00, descricao: "", foto: "fotos/" },
+     ============================================================== */
+];
+
+/* ================================================================
+   DAQUI PRA BAIXO É O FUNCIONAMENTO DO SITE.
+   Se você só quer mexer nos produtos, não precisa mexer aqui.
+   ================================================================ */
+
+const WHATSAPP = "5511951093485";
+const CARDAPIOWEB = "https://app.cardapioweb.com/loucas_por_brigadeiro";
+
+const emReais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+
+// a lista do cliente: nome do produto -> quantidade. Vive só na memória.
+const lista = new Map();
+
+const elFiltros = document.getElementById("filtros");
+const elVitrine = document.getElementById("vitrine");
+const elBarra = document.getElementById("barra");
+const elPainel = document.getElementById("painel");
+const elFundo = document.getElementById("fundo");
+let categoriaAtiva = "Tudo";
+let ultimoFoco = null;
+
+// as categorias saem dos próprios produtos, na ordem em que aparecem
+function categorias() {
+  const vistas = [];
+  for (const p of PRODUTOS) if (!vistas.includes(p.categoria)) vistas.push(p.categoria);
+  return ["Tudo", ...vistas];
+}
+
+function montarFiltros() {
+  elFiltros.innerHTML = "";
+  for (const cat of categorias()) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "filtro";
+    b.textContent = cat;
+    b.setAttribute("aria-pressed", String(cat === categoriaAtiva));
+    b.addEventListener("click", () => {
+      categoriaAtiva = cat;
+      montarFiltros();
+      montarVitrine();
+    });
+    elFiltros.appendChild(b);
+  }
+}
+
+function montarVitrine() {
+  elVitrine.innerHTML = "";
+  const grupos = categorias().slice(1)
+    .filter((c) => categoriaAtiva === "Tudo" || c === categoriaAtiva);
+
+  for (const cat of grupos) {
+    const itens = PRODUTOS.filter((p) => p.categoria === cat);
+    if (!itens.length) continue;
+
+    const secao = document.createElement("section");
+    secao.className = "grupo";
+    const titulo = document.createElement("h2");
+    titulo.className = "grupo-titulo";
+    titulo.textContent = cat;
+    secao.appendChild(titulo);
+
+    const grade = document.createElement("div");
+    grade.className = "grade";
+    for (const p of itens) grade.appendChild(montarCartao(p));
+    secao.appendChild(grade);
+    elVitrine.appendChild(secao);
+  }
+}
+
+function montarCartao(p) {
+  const cartao = document.createElement("article");
+  cartao.className = "produto";
+
+  const img = document.createElement("img");
+  img.src = p.foto;
+  img.loading = "lazy";
+  img.alt = p.nome + " — " + p.categoria.toLowerCase();
+  img.addEventListener("error", () => img.remove());
+  cartao.appendChild(img);
+
+  const corpo = document.createElement("div");
+  corpo.className = "produto-corpo";
+
+  const nome = document.createElement("h3");
+  nome.className = "produto-nome";
+  nome.textContent = p.nome;
+  corpo.appendChild(nome);
+
+  if (p.descricao) {
+    const d = document.createElement("p");
+    d.className = "produto-desc";
+    d.textContent = p.descricao;
+    corpo.appendChild(d);
+  }
+
+  const preco = document.createElement("div");
+  preco.className = "produto-preco";
+  preco.textContent = emReais(p.preco);
+  corpo.appendChild(preco);
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao botao-azul";
+  const pintarBotao = () => {
+    const posto = lista.has(p.nome);
+    botao.classList.toggle("posto", posto);
+    botao.classList.toggle("botao-azul", !posto);
+    botao.textContent = posto ? "Na lista (" + lista.get(p.nome) + ")" : "Adicionar";
+  };
+  botao.addEventListener("click", () => {
+    lista.set(p.nome, (lista.get(p.nome) || 0) + 1);
+    atualizar();
+  });
+  botao.dataset.produto = p.nome;
+  botao._pintar = pintarBotao;
+  pintarBotao();
+  corpo.appendChild(botao);
+
+  cartao.appendChild(corpo);
+  return cartao;
+}
+
+function totais() {
+  let itens = 0, valor = 0;
+  for (const [nome, qtd] of lista) {
+    const p = PRODUTOS.find((x) => x.nome === nome);
+    if (!p) continue;
+    itens += qtd;
+    valor += p.preco * qtd;
+  }
+  return { itens, valor };
+}
+
+function atualizar() {
+  for (const b of document.querySelectorAll("[data-produto]")) b._pintar();
+
+  const { itens, valor } = totais();
+  elBarra.hidden = itens === 0;
+  document.getElementById("barra-total").textContent = emReais(valor);
+  document.getElementById("barra-qtd").textContent =
+    itens === 1 ? "1 item na lista" : itens + " itens na lista";
+
+  if (itens === 0) fecharPainel();
+  montarItensDoPainel();
+  document.getElementById("painel-total").textContent = emReais(valor);
+  document.getElementById("botao-whatsapp").href = linkDoWhatsApp();
+}
+
+function montarItensDoPainel() {
+  const alvo = document.getElementById("painel-itens");
+  alvo.innerHTML = "";
+  for (const [nome, qtd] of lista) {
+    const p = PRODUTOS.find((x) => x.nome === nome);
+    if (!p) continue;
+
+    const linha = document.createElement("div");
+    linha.className = "item";
+
+    const texto = document.createElement("div");
+    texto.className = "item-texto";
+    texto.innerHTML = "";
+    const n = document.createElement("div");
+    n.className = "item-nome";
+    n.textContent = p.nome;
+    const v = document.createElement("div");
+    v.className = "item-preco";
+    v.textContent = emReais(p.preco * qtd);
+    texto.appendChild(n);
+    texto.appendChild(v);
+    linha.appendChild(texto);
+
+    const controle = document.createElement("div");
+    controle.className = "qtd";
+    const menos = document.createElement("button");
+    menos.type = "button";
+    menos.textContent = "−";
+    menos.setAttribute("aria-label", "Tirar um " + p.nome);
+    menos.addEventListener("click", () => {
+      const novo = qtd - 1;
+      if (novo <= 0) lista.delete(nome); else lista.set(nome, novo);
+      atualizar();
+    });
+    const numero = document.createElement("span");
+    numero.textContent = qtd;
+    const mais = document.createElement("button");
+    mais.type = "button";
+    mais.textContent = "+";
+    mais.setAttribute("aria-label", "Mais um " + p.nome);
+    mais.addEventListener("click", () => {
+      lista.set(nome, qtd + 1);
+      atualizar();
+    });
+    controle.appendChild(menos);
+    controle.appendChild(numero);
+    controle.appendChild(mais);
+    linha.appendChild(controle);
+
+    alvo.appendChild(linha);
+  }
+}
+
+function linkDoWhatsApp() {
+  const linhas = [];
+  for (const [nome, qtd] of lista) {
+    const p = PRODUTOS.find((x) => x.nome === nome);
+    if (!p) continue;
+    // a quantidade só aparece quando é mais de um
+    const prefixo = qtd > 1 ? qtd + "x " : "";
+    linhas.push(prefixo + p.nome + " — " + emReais(p.preco * qtd));
+  }
+  const { valor } = totais();
+  const texto =
+    "Oi! Montei uma lista aqui no site pra encomendar:\n\n" +
+    linhas.join("\n") +
+    "\n\nTotal: " + emReais(valor) +
+    "\n\nÉ encomenda, não é pra hoje. Dá pra combinar data?";
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+}
+
+function abrirPainel() {
+  ultimoFoco = document.activeElement;
+  elPainel.hidden = false;
+  elFundo.hidden = false;
+  document.getElementById("fechar-painel").focus();
+}
+
+function fecharPainel() {
+  if (elPainel.hidden) return;
+  elPainel.hidden = true;
+  elFundo.hidden = true;
+  if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
+}
+
+document.getElementById("abrir-lista").addEventListener("click", abrirPainel);
+document.getElementById("fechar-painel").addEventListener("click", fecharPainel);
+elFundo.addEventListener("click", fecharPainel);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharPainel();
+});
+
+montarFiltros();
+montarVitrine();
+atualizar();
+</script>
+
+</body>
+</html>

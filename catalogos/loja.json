@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "origem": "https://app.cardapioweb.com/loucas_por_brigadeiro",
+    "endpoint": "https://integracao.cardapioweb.com/api/menu/company/profile?company=loucas_por_brigadeiro&hostname=app.cardapioweb.com",
+    "extraido_em": "2026-08-30T19:59:49.860Z"
+  },
+  "nome": "Loucas Por Brigadeiro",
+  "descricao": null,
+  "whatsapp": "5511951093485",
+  "telefone": "(11) 951093485",
+  "instagram": "loucasporbrigadeiro17",
+  "instagram_url": "https://instagram.com/loucasporbrigadeiro17",
+  "cardapioweb_url": "https://app.cardapioweb.com/loucas_por_brigadeiro",
+  "endereco": {
+    "logradouro": "Av. Pires do Rio",
+    "numero": "1949a",
+    "complemento": null,
+    "bairro": "Vila Chavantes",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "latitude": "-23.513847",
+    "longitude": "-46.4436946"
+  },
+  "horarios": {
+    "sunday": [],
+    "monday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "tuesday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "wednesday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "thursday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "friday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "saturday": [
+      [
+        "12:45",
+        "17:45"
+      ]
+    ],
+    "custom_dates": {
+      "2026-06-29": {
+        "intervals": [],
+        "observation": ""
+      }
+    },
+    "temporary_state": "closed",
+    "temporary_state_end_at": "2026-07-17T17:36:22.000-03:00"
+  },
+  "cor_plataforma": "#207bf7",
+  "cor_plataforma_obs": "Config do CardapioWeb, NAO e cor de marca. Cor da marca sai do logo.",
+  "logo_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/company/logo/54364/85af47b71692609748645550_sk2atl.jpg",
+  "logo_arquivo": "logo/logo-cardapioweb.jpg",
+  "capa_url": "https://storage.googleapis.com/prod-cardapio-web/uploads/company/image/54364/bdcb430136629761143336004_conve6.jpg",
+  "capa_arquivo": "logo/capa-cardapioweb.jpg",
+  "cnpj": "25298562000194",
+  "tempo_preparo": 10,
+  "pedido_minimo": 14,
+  "frete_gratis_a_partir_de": null
+}
