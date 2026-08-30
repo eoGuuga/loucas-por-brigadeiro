@@ -57,6 +57,15 @@ p{margin:0}
 /* foco de teclado sempre visivel */
 :focus-visible{outline:3px solid var(--azul-forte);outline-offset:2px;border-radius:4px}
 
+/* Sem isso, tocar duas vezes rapido num botao dava zoom no celular, que e o
+   comportamento de duplo toque do Safari. "manipulation" desliga so o duplo
+   toque: rolar e pinca-pra-ampliar continuam funcionando, e a meta viewport
+   nao tem user-scalable=no justamente pra nao tirar o zoom de quem precisa. */
+button, a, [role="button"], input, select, textarea, label, summary,
+.fundo-escuro, .produto-foto{
+  touch-action:manipulation;
+}
+
 .envelope{max-width:1080px;margin:0 auto;padding:0 14px}
 
 /* ---------- cabecalho: sem tarja branca e sem linha, continuo com a pagina ---------- */
@@ -167,14 +176,34 @@ p{margin:0}
 /* domo: cupula de vitrine. so arredonda, nao corta nada da foto. */
 .produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa);
   border-radius:50% 50% 26px 26px / 42% 42% 26px 26px}
-.produto-nome{font-family:var(--fonte-titulo);font-size:1.02rem;font-weight:500;
-  color:var(--marrom-forte);line-height:1.25;margin:0 0 5px;hyphens:none}
+.produto-nome{margin:0 0 5px;font-size:1.02rem;font-weight:500}  /* o h3 nao usa o tamanho padrao do navegador */
+/* A foto e o nome abrem a ficha. Sao dois botoes irmaos do + , nunca
+   aninhados nele, pra nao existir botao dentro de botao.
+   Sem indicio visual permanente: sublinhado em 51 nomes, dos quais 22
+   quebram em duas linhas, virava um monte de regua horizontal numa grade
+   que existe pra ser limpa. No celular ninguem procura indicio antes de
+   tocar numa foto de produto. No desktop o cursor e o hover resolvem. */
+.abrir-ficha{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.abrir-ficha img{transition:filter .15s ease}
+.abrir-ficha:hover img{filter:brightness(.94)}
+.abrir-nome{
+  display:inline;padding:0;border:0;background:none;cursor:pointer;
+  font-family:var(--fonte-titulo);font-size:1.02rem;font-weight:500;
+  color:var(--marrom-forte);line-height:1.25;hyphens:none;text-align:center;
+  text-decoration:none;
+}
+/* foto que nao carregou: mantem o domo em creme em vez de deixar um buraco */
+.produto-foto.sem-foto::before{
+  content:"";display:block;width:100%;aspect-ratio:1/1;background:var(--creme-faixa);
+  border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
+}
 .produto-desc{font-size:.79rem;line-height:1.45;color:var(--marrom);opacity:.86;margin:0 0 7px}
 .produto-preco{font-family:var(--fonte-titulo);font-size:1rem;font-weight:500;
   color:var(--azul-forte);align-self:start}
 /* no celular o corpo esta bom. no desktop a foto e maior e o texto ficava miudo */
 @media(min-width:680px){
-  .produto-nome{font-size:1.16rem;margin-bottom:6px}
+  .abrir-nome{font-size:1.16rem}
+  .produto-nome{margin-bottom:6px}
   .produto-desc{font-size:.9rem;line-height:1.5;margin-bottom:9px}
   .produto-preco{font-size:1.16rem}
 }
@@ -202,6 +231,7 @@ p{margin:0}
   max-width:calc(100vw - 28px);
 }
 .barra[hidden]{display:none}
+.barra.atras{display:none}   /* some enquanto a ficha ou a lista esta aberta */
 .barra .conta{
   background:var(--rosa);color:var(--marrom-forte);font-weight:700;font-size:.8rem;
   border-radius:999px;min-width:26px;height:26px;padding:0 8px;
@@ -247,6 +277,47 @@ p{margin:0}
 .total strong{font-family:var(--fonte-titulo);font-size:1.3rem;color:var(--marrom-forte)}
 .painel-pe .botao{width:100%}
 .painel-aviso{font-size:.82rem;margin-top:9px;text-align:center}
+
+/* ---------- ficha do produto ---------- */
+.ficha{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--creme);border-top:3px solid var(--azul);
+  border-radius:14px 14px 0 0;max-height:90vh;
+  display:flex;flex-direction:column;
+}
+.ficha[hidden]{display:none}
+@media(min-width:680px){
+  .ficha{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:460px;border-radius:16px;border:3px solid var(--azul);max-height:88vh}
+}
+.ficha-topo{display:flex;justify-content:flex-end;padding:10px 12px 0}
+.ficha-corpo{overflow-y:auto;padding:0 20px 18px;flex:1;text-align:center}
+.ficha-foto{width:100%;max-width:280px;margin:0 auto;aspect-ratio:1/1;object-fit:cover;
+  background:var(--creme-faixa);border-radius:50% 50% 26px 26px / 42% 42% 26px 26px}
+.ficha-miniaturas{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ficha-miniaturas[hidden]{display:none}
+.ficha-mini{width:56px;height:56px;padding:0;border-radius:12px;cursor:pointer;
+  border:2px solid var(--linha);background:var(--creme-faixa);overflow:hidden}
+.ficha-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.ficha-mini[aria-current="true"]{border-color:var(--azul-forte)}
+.ficha h2{font-family:var(--fonte-titulo);font-size:1.4rem;font-weight:600;
+  color:var(--marrom-forte);margin:18px 0 8px;line-height:1.2}
+.ficha-desc{font-size:.95rem;line-height:1.55;color:var(--marrom);margin:0}
+.ficha-categoria{font-size:.7rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--azul-forte);margin:14px 0 0}
+/* o rodape e fixo: o botao de adicionar nao depende de rolar a ficha */
+.ficha-pe{padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--linha);background:var(--creme);
+  display:flex;align-items:center;gap:14px}
+.ficha-preco{font-family:var(--fonte-titulo);font-size:1.4rem;font-weight:600;
+  color:var(--marrom-forte);flex:0 0 auto}
+.ficha-pe .botao{flex:1 1 auto}
+.ficha-qtd{display:flex;align-items:center;gap:6px;flex:1 1 auto;justify-content:flex-end}
+.ficha-qtd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--azul-forte);
+  background:var(--branco);color:var(--azul-forte);font-size:1.2rem;line-height:1;cursor:pointer}
+.ficha-qtd button:hover{background:var(--creme-faixa)}
+.ficha-qtd span{min-width:34px;text-align:center;font-weight:700;font-size:1.05rem;
+  font-family:var(--fonte-titulo);color:var(--marrom-forte)}
 
 /* ---------- rodape ---------- */
 .rodape{background:var(--creme-faixa);border-top:2px solid var(--azul);margin-top:38px;
@@ -362,6 +433,23 @@ p{margin:0}
 
 <div class="fundo-escuro" id="fundo" hidden></div>
 
+<section class="ficha" id="ficha" hidden role="dialog" aria-modal="true" aria-labelledby="ficha-nome">
+  <div class="ficha-topo">
+    <button class="fechar" id="fechar-ficha" type="button" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="ficha-corpo">
+    <img class="ficha-foto" id="ficha-foto" src="" alt="">
+    <div class="ficha-miniaturas" id="ficha-miniaturas" hidden></div>
+    <h2 id="ficha-nome"></h2>
+    <p class="ficha-desc" id="ficha-desc"></p>
+    <p class="ficha-categoria" id="ficha-categoria"></p>
+  </div>
+  <div class="ficha-pe">
+    <span class="ficha-preco" id="ficha-preco"></span>
+    <div id="ficha-acao"></div>
+  </div>
+</section>
+
 <section class="painel" id="painel" hidden role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
   <div class="painel-topo">
     <div>
@@ -393,6 +481,11 @@ p{margin:0}
      preco      só número, ponto no lugar da vírgula. 24.50 vira R$ 24,50
      descricao  uma frase curta. Pode deixar "" se não tiver
      foto       o caminho do arquivo dentro da pasta fotos/
+     maisFotos  OPCIONAL. Fotos extras do mesmo produto, entre colchetes e
+                separadas por vírgula. Ex.:
+                  maisFotos: ["fotos/morangoffe-2.webp", "fotos/morangoffe-3.webp"]
+                Com duas ou mais fotos, a ficha do produto mostra uma tira de
+                miniaturas embaixo da foto grande. Com uma só, não mostra nada.
 
    Pra tirar um produto do ar, apaga a linha dele.
    ATENÇÃO: cada linha termina com vírgula. Não tira a vírgula.
@@ -491,6 +584,17 @@ const PRODUTOS = [
 const WHATSAPP = "5511951093485";
 const CARDAPIOWEB = "https://app.cardapioweb.com/loucas_por_brigadeiro";
 
+// Nestas categorias o nome do produto é só o sabor, porque a categoria já
+// diz o que é: "Prestígio" sozinho não conta se é bolo no pote ou bolo
+// gelado. Na mensagem do WhatsApp esses levam a categoria junto.
+const PRECISA_DE_CONTEXTO = [
+  "FATIAS DE BOLO", "BOLO NO POTE 220 ML",
+  "BOLOS GELADO PEDAÇO", "BALA DE COCO ARTESANAL 120G",
+];
+
+// acima disso a mensagem cai numa versão compacta. Nenhum item é omitido.
+const LIMITE_DA_URL = 2000;
+
 const emReais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 
 // as categorias estão em CAIXA ALTA no cadastro da loja
@@ -506,10 +610,99 @@ const elFiltros = document.getElementById("filtros");
 const elVitrine = document.getElementById("vitrine");
 const elBarra = document.getElementById("barra");
 const elPainel = document.getElementById("painel");
+const elFicha = document.getElementById("ficha");
 const elFundo = document.getElementById("fundo");
 let categoriaAtiva = "Tudo";
-let ultimoFoco = null;
+let fichaAberta = null;   // índice do produto na ficha
+let fotoAtiva = 0;
 
+// quais nomes se repetem em mais de uma categoria
+const nomesRepetidos = (() => {
+  const conta = {};
+  for (const p of PRODUTOS) conta[p.nome] = (conta[p.nome] || 0) + 1;
+  return conta;
+})();
+
+const precisaDeCategoria = (p) =>
+  PRECISA_DE_CONTEXTO.includes(p.categoria) || nomesRepetidos[p.nome] > 1;
+
+// todas as fotos de um produto: a principal mais as opcionais
+const fotosDe = (p) => [p.foto, ...(p.maisFotos || [])].filter(Boolean);
+
+
+/* ================================================================
+   DIÁLOGO
+   Um mecanismo só, usado pela ficha do produto e pela lista.
+   Prende o foco dentro, fecha no Escape e no toque fora, e devolve
+   o foco pra onde estava quando fecha.
+   ================================================================ */
+const dialogo = { aberto: null, focoAnterior: null };
+
+const FOCAVEIS = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+function focaveisDe(el) {
+  return [...el.querySelectorAll(FOCAVEIS)].filter((e) => e.offsetParent !== null);
+}
+
+function abrirDialogo(el, primeiroFoco) {
+  if (dialogo.aberto && dialogo.aberto !== el) esconder(dialogo.aberto);
+  else dialogo.focoAnterior = document.activeElement;
+  if (!dialogo.aberto) dialogo.focoAnterior = document.activeElement;
+  dialogo.aberto = el;
+  el.hidden = false;
+  elFundo.hidden = false;
+  elBarra.classList.add("atras");          // a pílula não compete com a ficha
+  (primeiroFoco || focaveisDe(el)[0])?.focus();
+}
+
+function esconder(el) {
+  el.hidden = true;
+}
+
+function fecharDialogo() {
+  if (!dialogo.aberto) return;
+  esconder(dialogo.aberto);
+  dialogo.aberto = null;
+  fichaAberta = null;
+  elFundo.hidden = true;
+  elBarra.classList.remove("atras");
+  devolverFoco();
+}
+
+// devolve o foco pra onde estava. Se aquele elemento sumiu ou ficou escondido
+// (é o que acontece quando a lista zera e a pílula some), procura um destino
+// visível em vez de largar o foco no body.
+function devolverFoco() {
+  const alvo = dialogo.focoAnterior;
+  dialogo.focoAnterior = null;
+  if (alvo && document.contains(alvo) && alvo.offsetParent !== null) {
+    alvo.focus();
+    return;
+  }
+  const reserva = document.querySelector(".produto .mais") || document.querySelector(".marca");
+  if (reserva) {
+    if (!reserva.hasAttribute("tabindex") && reserva.tagName !== "BUTTON") reserva.setAttribute("tabindex", "-1");
+    reserva.focus();
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!dialogo.aberto) return;
+  if (e.key === "Escape") { fecharDialogo(); return; }
+  if (e.key !== "Tab") return;
+  const itens = focaveisDe(dialogo.aberto);
+  if (!itens.length) return;
+  const primeiro = itens[0], ultimo = itens[itens.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  else if (!dialogo.aberto.contains(document.activeElement)) { e.preventDefault(); primeiro.focus(); }
+});
+elFundo.addEventListener("click", fecharDialogo);
+
+
+/* ================================================================
+   VITRINE
+   ================================================================ */
 // as categorias saem dos próprios produtos, na ordem em que aparecem
 function categorias() {
   const vistas = [];
@@ -562,16 +755,25 @@ function montarCartao(p, i) {
   const cartao = document.createElement("article");
   cartao.className = "produto";
 
-  // a foto e o botao redondo vivem juntos, pro botao encostar na borda do domo
+  // a foto e o botão + vivem juntos, mas em botões irmãos: o + nunca fica
+  // dentro da área que abre a ficha
   const moldura = document.createElement("div");
   moldura.className = "produto-foto";
+
+  const abre = document.createElement("button");
+  abre.type = "button";
+  abre.className = "abrir-ficha";
+  abre.setAttribute("aria-label", "Ver " + p.nome);
+  abre.addEventListener("click", () => abrirFicha(i));
 
   const img = document.createElement("img");
   img.src = p.foto;
   img.loading = "lazy";
   img.alt = p.nome + " — " + p.categoria.toLowerCase();
-  img.addEventListener("error", () => img.remove());
-  moldura.appendChild(img);
+  // se a foto não vier, mantém o domo em creme em vez de deixar um buraco
+  img.addEventListener("error", () => { moldura.classList.add("sem-foto"); img.remove(); });
+  abre.appendChild(img);
+  moldura.appendChild(abre);
 
   const botao = document.createElement("button");
   botao.type = "button";
@@ -580,7 +782,7 @@ function montarCartao(p, i) {
     const qtd = lista.get(i) || 0;
     cartao.classList.toggle("posto", qtd > 0);
     botao.textContent = qtd > 0 ? String(qtd) : "+";
-    // o simbolo sozinho nao diz nada pra quem usa leitor de tela
+    // o símbolo sozinho não diz nada pra quem usa leitor de tela
     botao.setAttribute("aria-label", qtd > 0
       ? p.nome + ": " + qtd + " na lista. Adicionar mais um."
       : "Adicionar " + p.nome + " à lista");
@@ -597,10 +799,15 @@ function montarCartao(p, i) {
 
   const nome = document.createElement("h3");
   nome.className = "produto-nome";
-  nome.textContent = p.nome;
+  const abreNome = document.createElement("button");
+  abreNome.type = "button";
+  abreNome.className = "abrir-nome";
+  abreNome.textContent = p.nome;
+  abreNome.addEventListener("click", () => abrirFicha(i));
+  nome.appendChild(abreNome);
   cartao.appendChild(nome);
 
-  // a descricao entra sempre, mesmo vazia: o subgrid precisa das quatro
+  // a descrição entra sempre, mesmo vazia: o subgrid precisa das quatro
   // faixas em todos os produtos pra manter o alinhamento da linha
   const d = document.createElement("p");
   d.className = "produto-desc";
@@ -615,6 +822,92 @@ function montarCartao(p, i) {
   return cartao;
 }
 
+
+/* ================================================================
+   FICHA DO PRODUTO
+   ================================================================ */
+function abrirFicha(i) {
+  const p = PRODUTOS[i];
+  if (!p) return;
+  fichaAberta = i;
+  fotoAtiva = 0;
+  pintarFicha();
+  abrirDialogo(elFicha, document.getElementById("fechar-ficha"));
+}
+
+function pintarFicha() {
+  const p = PRODUTOS[fichaAberta];
+  if (!p) return;
+  const fotos = fotosDe(p);
+
+  const foto = document.getElementById("ficha-foto");
+  foto.src = fotos[fotoAtiva] || "";
+  foto.alt = p.nome + " — " + p.categoria.toLowerCase();
+
+  // a tira de miniaturas só existe quando o produto tem mais de uma foto
+  const tira = document.getElementById("ficha-miniaturas");
+  tira.innerHTML = "";
+  tira.hidden = fotos.length < 2;
+  if (fotos.length > 1) {
+    fotos.forEach((f, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ficha-mini";
+      b.setAttribute("aria-current", String(n === fotoAtiva));
+      b.setAttribute("aria-label", "Foto " + (n + 1) + " de " + fotos.length);
+      const im = document.createElement("img");
+      im.src = f;
+      im.alt = "";
+      im.loading = "lazy";
+      b.appendChild(im);
+      b.addEventListener("click", () => { fotoAtiva = n; pintarFicha(); });
+      tira.appendChild(b);
+    });
+  }
+
+  document.getElementById("ficha-nome").textContent = p.nome;
+  document.getElementById("ficha-desc").textContent = p.descricao || "";
+  document.getElementById("ficha-categoria").textContent = emCaixaNormal(p.categoria);
+  document.getElementById("ficha-preco").textContent = emReais(p.preco);
+
+  // o rodapé é fixo: o botão fica alcançável sem rolar a ficha
+  const acao = document.getElementById("ficha-acao");
+  acao.innerHTML = "";
+  const qtd = lista.get(fichaAberta) || 0;
+  if (qtd === 0) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "botao botao-azul";
+    b.textContent = "Adicionar à lista";
+    b.addEventListener("click", () => { lista.set(fichaAberta, 1); atualizar(); });
+    acao.appendChild(b);
+    acao.className = "";
+  } else {
+    acao.className = "ficha-qtd";
+    const menos = document.createElement("button");
+    menos.type = "button";
+    menos.textContent = "−";
+    menos.setAttribute("aria-label", "Tirar um " + p.nome);
+    menos.addEventListener("click", () => {
+      const novo = qtd - 1;
+      if (novo <= 0) lista.delete(fichaAberta); else lista.set(fichaAberta, novo);
+      atualizar();
+    });
+    const n = document.createElement("span");
+    n.textContent = String(qtd);
+    const mais = document.createElement("button");
+    mais.type = "button";
+    mais.textContent = "+";
+    mais.setAttribute("aria-label", "Mais um " + p.nome);
+    mais.addEventListener("click", () => { lista.set(fichaAberta, qtd + 1); atualizar(); });
+    acao.appendChild(menos); acao.appendChild(n); acao.appendChild(mais);
+  }
+}
+
+
+/* ================================================================
+   LISTA
+   ================================================================ */
 function totais() {
   let itens = 0, valor = 0;
   for (const [i, qtd] of lista) {
@@ -636,14 +929,32 @@ function atualizar() {
   document.getElementById("abrir-lista").setAttribute("aria-label",
     itens === 1 ? "Ver a lista, 1 item" : "Ver a lista, " + itens + " itens");
 
-  if (itens === 0) fecharPainel();
+  if (itens === 0 && dialogo.aberto === elPainel) fecharDialogo();
   montarItensDoPainel();
   document.getElementById("painel-total").textContent = emReais(valor);
   document.getElementById("botao-whatsapp").href = linkDoWhatsApp();
+  if (fichaAberta !== null) pintarFicha();
 }
 
+// Só reconstrói a lista quando os itens mudam. Se mudou só a quantidade,
+// atualiza o número no lugar — senão o botão que estava com o foco deixa
+// de existir a cada toque em + ou −.
 function montarItensDoPainel() {
   const alvo = document.getElementById("painel-itens");
+  const chaves = [...lista.keys()];
+  const atuais = [...alvo.children].map((e) => Number(e.dataset.i));
+  const mesmos = chaves.length === atuais.length && chaves.every((k, n) => k === atuais[n]);
+
+  if (mesmos) {
+    for (const linha of alvo.children) {
+      const i = Number(linha.dataset.i);
+      const p = PRODUTOS[i], qtd = lista.get(i);
+      linha.querySelector(".item-preco").textContent = emReais(p.preco * qtd);
+      linha.querySelector(".qtd span").textContent = String(qtd);
+    }
+    return;
+  }
+
   alvo.innerHTML = "";
   for (const [i, qtd] of lista) {
     const p = PRODUTOS[i];
@@ -651,10 +962,10 @@ function montarItensDoPainel() {
 
     const linha = document.createElement("div");
     linha.className = "item";
+    linha.dataset.i = String(i);
 
     const texto = document.createElement("div");
     texto.className = "item-texto";
-    texto.innerHTML = "";
     const n = document.createElement("div");
     n.className = "item-nome";
     n.textContent = p.nome;
@@ -672,18 +983,18 @@ function montarItensDoPainel() {
     menos.textContent = "−";
     menos.setAttribute("aria-label", "Tirar um " + p.nome);
     menos.addEventListener("click", () => {
-      const novo = qtd - 1;
+      const novo = (lista.get(i) || 0) - 1;
       if (novo <= 0) lista.delete(i); else lista.set(i, novo);
       atualizar();
     });
     const numero = document.createElement("span");
-    numero.textContent = qtd;
+    numero.textContent = String(qtd);
     const mais = document.createElement("button");
     mais.type = "button";
     mais.textContent = "+";
     mais.setAttribute("aria-label", "Mais um " + p.nome);
     mais.addEventListener("click", () => {
-      lista.set(i, qtd + 1);
+      lista.set(i, (lista.get(i) || 0) + 1);
       atualizar();
     });
     controle.appendChild(menos);
@@ -695,46 +1006,54 @@ function montarItensDoPainel() {
   }
 }
 
-function linkDoWhatsApp() {
+
+/* ================================================================
+   MENSAGEM DO WHATSAPP
+   A URL tem limite prático: com a lista cheia e acento codificado ela
+   passava de 4000 caracteres e cliente de WhatsApp corta. Então monto
+   a versão detalhada, meço, e caio na compacta se passar do limite.
+   Item nenhum é omitido nas duas versões.
+   ================================================================ */
+function linhasDoPedido(compacta) {
   const linhas = [];
   for (const [i, qtd] of lista) {
     const p = PRODUTOS[i];
     if (!p) continue;
-    // a quantidade só aparece quando é mais de um
     const prefixo = qtd > 1 ? qtd + "x " : "";
     // o nome na tela é curto porque a categoria está escrita acima dele.
-    // Na mensagem não tem categoria escrita, então recomponho aqui.
-    linhas.push(prefixo + p.nome + " (" + emCaixaNormal(p.categoria) + ") — " + emReais(p.preco * qtd));
+    // Na mensagem não tem categoria escrita, então recomponho onde faz falta.
+    const contexto = precisaDeCategoria(p) ? " (" + emCaixaNormal(p.categoria) + ")" : "";
+    linhas.push(compacta
+      ? prefixo + p.nome + contexto
+      : prefixo + p.nome + contexto + " - " + emReais(p.preco * qtd));
   }
+  return linhas;
+}
+
+function textoDoPedido(compacta) {
   const { valor } = totais();
-  const texto =
-    "Oi! Montei uma lista aqui no site pra encomendar:\n\n" +
-    linhas.join("\n") +
+  return "Oi! Montei uma lista aqui no site pra encomendar:\n\n" +
+    linhasDoPedido(compacta).join("\n") +
     "\n\nTotal: " + emReais(valor) +
     "\n\nÉ encomenda, não é pra hoje. Dá pra combinar data?";
-  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
 }
 
-function abrirPainel() {
-  ultimoFoco = document.activeElement;
-  elPainel.hidden = false;
-  elFundo.hidden = false;
-  document.getElementById("fechar-painel").focus();
+function linkDoWhatsApp() {
+  const base = "https://wa.me/" + WHATSAPP + "?text=";
+  let url = base + encodeURIComponent(textoDoPedido(false));
+  if (url.length > LIMITE_DA_URL) url = base + encodeURIComponent(textoDoPedido(true));
+  return url;
 }
 
-function fecharPainel() {
-  if (elPainel.hidden) return;
-  elPainel.hidden = true;
-  elFundo.hidden = true;
-  if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
-}
 
-document.getElementById("abrir-lista").addEventListener("click", abrirPainel);
-document.getElementById("fechar-painel").addEventListener("click", fecharPainel);
-elFundo.addEventListener("click", fecharPainel);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") fecharPainel();
+/* ================================================================
+   LIGAÇÕES
+   ================================================================ */
+document.getElementById("abrir-lista").addEventListener("click", () => {
+  abrirDialogo(elPainel, document.getElementById("fechar-painel"));
 });
+document.getElementById("fechar-painel").addEventListener("click", fecharDialogo);
+document.getElementById("fechar-ficha").addEventListener("click", fecharDialogo);
 
 montarFiltros();
 montarVitrine();
