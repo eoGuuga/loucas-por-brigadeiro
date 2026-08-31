@@ -196,11 +196,12 @@ button{
 /* domo: cupula de vitrine. so arredonda, nao corta nada da foto. */
 .produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa);
   border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
-  /* A #E3D3BC tinha quase a luminosidade do creme e sumia. Agora quem
-     separa a foto do fundo e a sombra, que acompanha a curva do domo; a
-     linha a 12% so da o fio na quina. Ver a excecao anotada no CLAUDE.md. */
-  border:1px solid rgba(121,80,53,.12);
-  box-shadow:0 2px 8px rgba(80,44,30,.10)}
+  /* A #E3D3BC tinha quase a luminosidade do creme e sumia. Quem separa a
+     foto do fundo e a sombra, que acompanha a curva do domo; a linha a 20%
+     so fecha a forma na quina. Testadas 12, 20, 25 e 30%: de 25 pra cima a
+     linha passa a ler como contorno desenhado. Excecao anotada no CLAUDE.md. */
+  border:1px solid rgba(121,80,53,.20);
+  box-shadow:0 3px 12px rgba(80,44,30,.16)}
 .produto-nome{margin:0 0 5px;font-size:1.02rem;font-weight:500}  /* o h3 nao usa o tamanho padrao do navegador */
 /* A foto e o nome abrem a ficha. Sao dois botoes irmaos do + , nunca
    aninhados nele, pra nao existir botao dentro de botao.
@@ -221,8 +222,8 @@ button{
 .produto-foto.sem-foto::before{
   content:"";display:block;width:100%;aspect-ratio:1/1;background:var(--creme-faixa);
   border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
-  border:1px solid rgba(121,80,53,.12);
-  box-shadow:0 2px 8px rgba(80,44,30,.10);
+  border:1px solid rgba(121,80,53,.20);
+  box-shadow:0 3px 12px rgba(80,44,30,.16);
 }
 .produto-desc{font-size:.79rem;line-height:1.45;color:var(--marrom);opacity:.86;margin:0 0 7px}
 .produto-desc:empty{display:none}   /* dois produtos nao tem descricao no cadastro */
@@ -325,8 +326,8 @@ button{
   padding:0 max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left))}
 .ficha-foto{width:100%;max-width:280px;margin:0 auto;aspect-ratio:1/1;object-fit:cover;
   background:var(--creme-faixa);border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
-  border:1px solid rgba(121,80,53,.12);
-  box-shadow:0 2px 10px rgba(80,44,30,.10)}
+  border:1px solid rgba(121,80,53,.20);
+  box-shadow:0 3px 12px rgba(80,44,30,.16)}
 .ficha-miniaturas{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .ficha-miniaturas[hidden]{display:none}
 .ficha-mini{width:56px;height:56px;padding:0;border-radius:12px;cursor:pointer;

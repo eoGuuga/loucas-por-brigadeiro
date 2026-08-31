@@ -27,6 +27,10 @@ de moto, está errada. Refaz.
   retângulo branco flutuando em cinza, clichê de SaaS. Foto em domo sobre
   creme é outro caso. Sem a sombra, foto de fundo claro dissolvia no fundo
   da página.
+  Valores em uso: borda 1px rgba(121,80,53,.20) e sombra
+  0 3px 12px rgba(80,44,30,.16). Quem separa a foto do fundo é a sombra;
+  a linha só fecha a forma. Testadas 12, 20, 25 e 30% de opacidade na
+  linha: de 25 pra cima ela passa a ler como contorno desenhado.
 - Ícone de linha genérico em cada seção
 - Emoji em título ou botão
 - Estrutura hero > três benefícios > depoimento > CTA > rodapé
