@@ -182,17 +182,23 @@ button{
 @media(min-width:940px){.grade{grid-template-columns:repeat(4,1fr)}}
 
 .produto{text-align:center;position:relative}
-/* Cada produto ocupa 4 faixas da grade: foto, nome, descricao, preco.
-   Com subgrid as quatro se alinham entre todos os produtos da mesma linha,
-   entao descricao curta e descricao longa nao desalinham mais nada.
-   Navegador sem subgrid ignora esta regra e cai no comportamento antigo. */
+/* Cada produto ocupa 3 faixas da grade: foto, nome, e um bloco so com
+   descricao e preco. Foto e nome ficam alinhados entre os vizinhos da
+   linha; descricao e preco fluem juntos logo abaixo do nome, entao a
+   sobra cai embaixo do preco, onde nao vira buraco. Alinhar as quatro
+   deixava 135px de vazio em produto sem descricao.
+   Navegador sem subgrid ignora e cai no comportamento antigo. */
 @supports (grid-template-rows: subgrid){
-  .produto{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+  .produto{display:grid;grid-row:span 3;grid-template-rows:subgrid}
 }
+.produto-resto{align-self:start}
 .produto-foto{position:relative;margin-bottom:15px}
 /* domo: cupula de vitrine. so arredonda, nao corta nada da foto. */
 .produto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--creme-faixa);
-  border-radius:50% 50% 26px 26px / 42% 42% 26px 26px}
+  border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
+  /* linha fina na mesma cor das bordas dos chips: some na foto escura e
+     define o domo na foto clara, que antes dissolvia no creme */
+  border:1px solid var(--linha)}
 .produto-nome{margin:0 0 5px;font-size:1.02rem;font-weight:500}  /* o h3 nao usa o tamanho padrao do navegador */
 /* A foto e o nome abrem a ficha. Sao dois botoes irmaos do + , nunca
    aninhados nele, pra nao existir botao dentro de botao.
@@ -213,10 +219,12 @@ button{
 .produto-foto.sem-foto::before{
   content:"";display:block;width:100%;aspect-ratio:1/1;background:var(--creme-faixa);
   border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
+  border:1px solid var(--linha);
 }
 .produto-desc{font-size:.79rem;line-height:1.45;color:var(--marrom);opacity:.86;margin:0 0 7px}
+.produto-desc:empty{display:none}   /* dois produtos nao tem descricao no cadastro */
 .produto-preco{font-family:var(--fonte-titulo);font-size:1rem;font-weight:500;
-  color:var(--azul-forte);align-self:start}
+  color:var(--azul-forte)}
 /* no celular o corpo esta bom. no desktop a foto e maior e o texto ficava miudo */
 @media(min-width:680px){
   .abrir-nome{font-size:1.16rem}
@@ -313,7 +321,8 @@ button{
 .ficha-corpo{overflow-y:auto;overscroll-behavior:contain;flex:1;text-align:center;
   padding:0 max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left))}
 .ficha-foto{width:100%;max-width:280px;margin:0 auto;aspect-ratio:1/1;object-fit:cover;
-  background:var(--creme-faixa);border-radius:50% 50% 26px 26px / 42% 42% 26px 26px}
+  background:var(--creme-faixa);border-radius:50% 50% 26px 26px / 42% 42% 26px 26px;
+  border:1px solid var(--linha)}
 .ficha-miniaturas{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .ficha-miniaturas[hidden]{display:none}
 .ficha-mini{width:56px;height:56px;padding:0;border-radius:12px;cursor:pointer;
@@ -882,17 +891,23 @@ function montarCartao(p, i) {
   nome.appendChild(abreNome);
   cartao.appendChild(nome);
 
-  // a descrição entra sempre, mesmo vazia: o subgrid precisa das quatro
-  // faixas em todos os produtos pra manter o alinhamento da linha
+  // descrição e preço vivem no mesmo bloco: é ele que ocupa a terceira
+  // faixa do subgrid. Assim os dois fluem juntos abaixo do nome e a sobra
+  // fica embaixo do preço, e não entre o nome e ele.
+  const resto = document.createElement("div");
+  resto.className = "produto-resto";
+
   const d = document.createElement("p");
   d.className = "produto-desc";
   d.textContent = p.descricao || "";
-  cartao.appendChild(d);
+  resto.appendChild(d);
 
   const preco = document.createElement("p");
   preco.className = "produto-preco";
   preco.textContent = emReais(p.preco);
-  cartao.appendChild(preco);
+  resto.appendChild(preco);
+
+  cartao.appendChild(resto);
 
   return cartao;
 }
