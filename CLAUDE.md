@@ -22,6 +22,11 @@ de moto, está errada. Refaz.
 ## Proibido
 - Gradiente roxo/azul, degradê em texto de título
 - Card com sombra suave em fundo cinza claro
+  Exceção decidida em 30/08/2026: a foto do produto leva sombra sutil
+  acompanhando a curva do domo, sobre creme. O que esta regra combate é o
+  retângulo branco flutuando em cinza, clichê de SaaS. Foto em domo sobre
+  creme é outro caso. Sem a sombra, foto de fundo claro dissolvia no fundo
+  da página.
 - Ícone de linha genérico em cada seção
 - Emoji em título ou botão
 - Estrutura hero > três benefícios > depoimento > CTA > rodapé
